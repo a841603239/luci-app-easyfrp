@@ -1,0 +1,191 @@
+#!/bin/sh
+# easyfrpc 管理脚本
+#   ctl rename <旧名> <新名>   实例改名: UCI 段名与配置目录一起改, 然后 reload
+#   ctl mkdir <实例>           建实例配置目录(LuCI 写 frpc.toml 前调用, rpcd 不会自动建目录)
+#   ctl info                   输出当前 frpc 二进制版本、架构、大小、剩余空间等信息
+#   ctl verify                 校验 /tmp/easyfrpc-upload (支持原始 frpc 或 .tar.gz) 并暂存
+#   ctl update                 用已校验的暂存文件替换 frpc 并重启服务
+#   ctl cleanup                清理上传与暂存临时文件
+# 退出码供 LuCI 显示本地化提示:
+#   2 名字非法, 3 旧实例不存在, 4 新实例已存在, 5 新配置目录已存在, 6 UCI 改名失败
+#   10 上传文件缺失或为空, 11 压缩包中未找到 frpc, 12 非法 ELF 可执行文件,
+#   13 二进制无法运行或架构不匹配, 14 上传的程序不是 frpc, 15 目标分区空间不足
+CONFDIR=/etc/easyfrpc
+PROG=/usr/libexec/easyfrpc/frpc
+UPLOAD=/tmp/easyfrpc-upload
+STAGED=/tmp/easyfrpc-staged
+EXTRACT=/tmp/easyfrpc-extract
+BACKUP=/tmp/easyfrpc-backup
+
+fail() { echo "$2" >&2; exit "$1"; }
+
+check_name() {
+	case "$1" in
+		""|*[!A-Za-z0-9_]*) fail 2 "instance names may only contain letters, digits and underscores" ;;
+	esac
+}
+
+is_elf() {
+	local magic
+	magic="$(dd if="$1" bs=1 count=4 2>/dev/null | tr '\177X' 'XY')"
+	[ "$magic" = "XELF" ]
+}
+
+avail_bytes() {
+	df -k "$1" 2>/dev/null | awk 'NR>1 && NF>=4{a=$(NF-2)} END{if (a ~ /^[0-9]+$/) printf "%.0f\n", a * 1024; else print 0}'
+}
+
+check_space() {
+	local new_size="$1" old_size=0 avail=0
+	[ -f "$PROG" ] && old_size="$(wc -c < "$PROG" 2>/dev/null | tr -d ' ')"
+	avail="$(avail_bytes "${PROG%/*}")"
+	awk -v n="$new_size" -v o="${old_size:-0}" -v a="${avail:-0}" 'BEGIN{ exit (a + o >= n + 65536) ? 0 : 1 }'
+}
+
+cmd_rename() {
+	local old="$1" new="$2"
+	check_name "$new"
+	[ "$old" = "$new" ] && exit 0
+	[ "$(uci -q get "easyfrpc.$old")" = "instance" ] || fail 3 "instance $old does not exist"
+	uci -q get "easyfrpc.$new" >/dev/null && fail 4 "instance $new already exists"
+	[ -e "$CONFDIR/$new" ] && fail 5 "$CONFDIR/$new already exists"
+
+	uci rename "easyfrpc.$old=$new" && uci commit easyfrpc || fail 6 "failed to rename the UCI section"
+	[ -e "$CONFDIR/$old" ] && mv "$CONFDIR/$old" "$CONFDIR/$new"
+	rm -rf "/var/run/easyfrpc/frpc-$old"
+	/etc/init.d/easyfrpc reload
+}
+
+cmd_mkdir() {
+	check_name "$1"
+	mkdir -p "$CONFDIR/$1" && chmod 700 "$CONFDIR/$1"
+}
+
+cmd_info() {
+	local ver="" size=0 avail=0 sha="" arch=""
+	arch="$(uname -m 2>/dev/null)"
+	if [ -x "$PROG" ]; then
+		ver="$("$PROG" -v 2>/dev/null | head -n 1 | tr -d '\r')"
+		size="$(wc -c < "$PROG" 2>/dev/null | tr -d ' ')"
+		sha="$(sha256sum "$PROG" 2>/dev/null | awk '{print $1}')"
+	fi
+	avail="$(avail_bytes "${PROG%/*}")"
+	printf 'version=%s\n' "$ver"
+	printf 'arch=%s\n' "$arch"
+	printf 'path=%s\n' "$PROG"
+	printf 'size=%s\n' "${size:-0}"
+	printf 'avail=%s\n' "${avail:-0}"
+	printf 'sha256=%s\n' "$sha"
+}
+
+cmd_verify() {
+	local member="" source="binary" ver="" help="" size=0 sha=""
+	rm -rf "$STAGED" "$EXTRACT"
+	[ -s "$UPLOAD" ] || fail 10 "uploaded file is missing or empty"
+
+	# 支持直接上传 frp 官方 .tar.gz 压缩包, 自动提取其中的 frpc
+	if tar -tzf "$UPLOAD" >/dev/null 2>&1; then
+		source="archive"
+		member="$(tar -tzf "$UPLOAD" 2>/dev/null | awk '/(^|\/)frpc$/ && $0 !~ /(^\/|(^|\/)\.\.(\/|$))/ {print; exit}')"
+		[ -n "$member" ] || { rm -f "$UPLOAD"; fail 11 "archive does not contain frpc"; }
+		mkdir -p "$EXTRACT"
+		if ! tar -xzf "$UPLOAD" -C "$EXTRACT" "$member" 2>/dev/null || [ ! -f "$EXTRACT/$member" ]; then
+			rm -rf "$UPLOAD" "$EXTRACT"
+			fail 11 "failed to extract frpc from archive"
+		fi
+		mv -f "$EXTRACT/$member" "$STAGED"
+		rm -rf "$UPLOAD" "$EXTRACT"
+	else
+		mv -f "$UPLOAD" "$STAGED"
+	fi
+
+	if ! is_elf "$STAGED"; then
+		rm -f "$STAGED"
+		fail 12 "not a valid ELF executable"
+	fi
+
+	chmod 755 "$STAGED"
+	ver="$("$STAGED" -v 2>/dev/null | head -n 1 | tr -d '\r')"
+	case "$ver" in
+		[0-9]*.[0-9]*)
+			case "$ver" in
+				*[!0-9A-Za-z._+-]*) rm -f "$STAGED"; fail 13 "unexpected version output" ;;
+			esac
+			;;
+		*)
+			rm -f "$STAGED"
+			fail 13 "binary cannot run on this architecture"
+			;;
+	esac
+
+	help="$("$STAGED" --help 2>&1)"
+	case "$help" in
+		*frpc*) ;;
+		*)
+			rm -f "$STAGED"
+			fail 14 "uploaded binary is not frpc"
+			;;
+	esac
+
+	size="$(wc -c < "$STAGED" 2>/dev/null | tr -d ' ')"
+	if ! check_space "$size"; then
+		rm -f "$STAGED"
+		fail 15 "not enough free space"
+	fi
+	sha="$(sha256sum "$STAGED" 2>/dev/null | awk '{print $1}')"
+
+	printf 'version=%s\n' "$ver"
+	printf 'size=%s\n' "${size:-0}"
+	printf 'sha256=%s\n' "$sha"
+	printf 'source=%s\n' "$source"
+}
+
+cmd_update() {
+	local dir="${PROG%/*}" tmpnew="$PROG.new"
+	[ -s "$STAGED" ] || fail 10 "no staged binary to install"
+	is_elf "$STAGED" || { rm -f "$STAGED"; fail 12 "not a valid ELF executable"; }
+
+	mkdir -p "$dir"
+	rm -f "$tmpnew" "$BACKUP"
+
+	# 优先同分区原子替换, 避免覆盖正在运行的二进制报 Text file busy
+	if cp "$STAGED" "$tmpnew" 2>/dev/null && chmod 755 "$tmpnew" && mv -f "$tmpnew" "$PROG"; then
+		rm -f "$STAGED"
+		/etc/init.d/easyfrpc restart >/dev/null 2>&1 || true
+		exit 0
+	fi
+	rm -f "$tmpnew"
+
+	# 闪存剩余空间不够同时放两份时: 先停服务、备份旧版到 /tmp、腾出空间再写入
+	/etc/init.d/easyfrpc stop >/dev/null 2>&1 || true
+	[ -f "$PROG" ] && cp "$PROG" "$BACKUP" 2>/dev/null || true
+	rm -f "$PROG"
+	if cp "$STAGED" "$PROG" 2>/dev/null && chmod 755 "$PROG"; then
+		rm -f "$STAGED" "$BACKUP"
+		/etc/init.d/easyfrpc start >/dev/null 2>&1 || true
+		exit 0
+	fi
+
+	# 写入失败(多为空间不足): 回滚旧二进制并恢复服务
+	rm -f "$PROG" "$STAGED"
+	if [ -f "$BACKUP" ]; then
+		cp "$BACKUP" "$PROG" 2>/dev/null && chmod 755 "$PROG"
+		rm -f "$BACKUP"
+	fi
+	/etc/init.d/easyfrpc start >/dev/null 2>&1 || true
+	fail 15 "not enough free space"
+}
+
+cmd_cleanup() {
+	rm -rf "$UPLOAD" "$STAGED" "$EXTRACT" "$BACKUP"
+}
+
+case "$1" in
+	rename)  shift; cmd_rename "$@" ;;
+	mkdir)   shift; cmd_mkdir "$@" ;;
+	info)    cmd_info ;;
+	verify)  cmd_verify ;;
+	update)  cmd_update ;;
+	cleanup) cmd_cleanup ;;
+	*) echo "usage: $0 rename <old> <new> | mkdir <instance> | info | verify | update | cleanup" >&2; exit 1 ;;
+esac

@@ -1,0 +1,290 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%d lines"
+msgstr "%d 行"
+
+msgid "%s already exists"
+msgstr "%s 已存在"
+
+msgid "Add instance"
+msgstr "添加实例"
+
+msgid "All levels"
+msgstr "全部级别"
+
+msgid "All running frpc instances will be restarted to use the new binary."
+msgstr "所有正在运行的 frpc 实例都会重启以使用新版本程序。"
+
+msgid "All running instances will be restarted automatically after the update completes."
+msgstr "更新完成后，所有正在运行的实例会自动重启。"
+
+msgid "Architecture"
+msgstr "系统架构"
+
+msgid "Available space"
+msgstr "可用空间"
+
+msgid "Binary path"
+msgstr "程序路径"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Checking uploaded file…"
+msgstr "正在校验上传的文件…"
+
+msgid "Clear displayed logs without erasing router system log"
+msgstr "仅清空当前显示的日志视图，不会清除路由器系统日志"
+
+msgid "Clear log"
+msgstr "清空日志"
+
+msgid "Configuration"
+msgstr "配置"
+
+msgid "Confirm frpc update"
+msgstr "确认更新 frpc"
+
+msgid "Copied"
+msgstr "已复制"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "Copy path"
+msgstr "复制路径"
+
+msgid "Create an instance to configure an independent frpc process and its frpc.toml file."
+msgstr "创建一个实例，即可配置独立的 frpc 进程及其 frpc.toml 文件。"
+
+msgid "Current frpc binary"
+msgstr "当前 frpc 程序"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Delete instance"
+msgstr "删除实例"
+
+msgid "Delete instance \"%s\"? Its config directory %s will be kept on disk."
+msgstr "确定删除实例“%s”？其配置目录 %s 会保留在磁盘上。"
+
+msgid "Direct binary"
+msgstr "直接上传的二进制文件"
+
+msgid "Disabled"
+msgstr "已停用"
+
+msgid "Download"
+msgstr "下载"
+
+msgid "Download from GitHub Releases"
+msgstr "前往 GitHub Releases 下载"
+
+msgid "Each instance runs as a separate frpc process with its config at /etc/easyfrpc/<name>/frpc.toml."
+msgstr "每个实例是一个独立的 frpc 进程，配置文件为 /etc/easyfrpc/<实例名>/frpc.toml。"
+
+msgid "Enable"
+msgstr "启用"
+
+msgid "Enable and save this instance before restarting"
+msgstr "请先启用并保存此实例后再重启"
+
+msgid "Errors only"
+msgstr "仅错误"
+
+msgid "Extracted from .tar.gz archive"
+msgstr "从 .tar.gz 压缩包提取"
+
+msgid "Failed to rename the UCI section"
+msgstr "UCI 段改名失败"
+
+msgid "File size"
+msgstr "文件大小"
+
+msgid "Fill with example frpc.toml configuration"
+msgstr "填入示例 frpc.toml 配置"
+
+msgid "Follow"
+msgstr "跟随最新"
+
+msgid "Go to Manual update"
+msgstr "前往手动更新"
+
+msgid "Install update"
+msgstr "确认更新"
+
+msgid "Insert example"
+msgstr "插入示例配置"
+
+msgid "Instance %s already exists"
+msgstr "实例 %s 已存在"
+
+msgid "Instance %s does not exist"
+msgstr "实例 %s 不存在"
+
+msgid "Instance name"
+msgstr "实例名"
+
+msgid "Instance name, e.g. office"
+msgstr "实例名，如 office"
+
+msgid "Instance names may only contain letters, digits and underscores"
+msgstr "实例名只能用字母、数字和下划线"
+
+msgid "Instances whose settings changed are restarted automatically on save."
+msgstr "保存后改动过的实例会自动重启。"
+
+msgid "Loading…"
+msgstr "加载中…"
+
+msgid "Log"
+msgstr "日志"
+
+msgid "Log view cleared"
+msgstr "日志视图已清空"
+
+msgid "Manage and manually update the frpc binary shared by all instances."
+msgstr "查看并手动更新所有实例共用的 frpc 二进制程序。"
+
+msgid "Manual update"
+msgstr "手动更新"
+
+msgid "New instance name"
+msgstr "新实例名"
+
+msgid "New instances start disabled until you enable and save them."
+msgstr "新建实例默认处于停用状态，编辑配置后启用并保存即可启动。"
+
+msgid "No frpc binary found in the uploaded archive."
+msgstr "上传的压缩包中未找到 frpc 二进制文件。"
+
+msgid "No instances yet"
+msgstr "还没有实例"
+
+msgid "No logs yet"
+msgstr "暂无日志"
+
+msgid "No matching log lines"
+msgstr "没有匹配的日志"
+
+msgid "Not enough free space on flash to install the new binary."
+msgstr "闪存可用空间不足，无法安装新的 frpc 程序。"
+
+msgid "Not installed"
+msgstr "未安装"
+
+msgid "Not running"
+msgstr "未运行"
+
+msgid "Operation failed"
+msgstr "操作失败"
+
+msgid "Please enter an instance name."
+msgstr "请输入实例名。"
+
+msgid "Rename"
+msgstr "改名"
+
+msgid "Rename failed"
+msgstr "改名失败"
+
+msgid "Rename instance"
+msgstr "重命名实例"
+
+msgid "Renaming takes effect immediately and renames the config directory too."
+msgstr "改名立即生效，配置目录随之改名。"
+
+msgid "Reset"
+msgstr "重置"
+
+msgid "Restart"
+msgstr "重启"
+
+msgid "Restarting…"
+msgstr "重启中…"
+
+msgid "Running"
+msgstr "运行中"
+
+msgid "Save & Apply"
+msgstr "保存并应用"
+
+msgid "Saved"
+msgstr "已保存"
+
+msgid "Saving…"
+msgstr "保存中…"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Show full history"
+msgstr "恢复历史日志"
+
+msgid "Showing %d of %d lines"
+msgstr "显示 %d / 共 %d 行"
+
+msgid "Source"
+msgstr "来源"
+
+msgid "Supports both raw frpc executables and official frp_*_linux_*.tar.gz release packages."
+msgstr "支持直接上传 frpc 可执行文件，或直接上传官方 frp_*_linux_*.tar.gz 发布压缩包。"
+
+msgid "The uploaded file is verified (ELF format, architecture compatibility, and frpc identity) before replacing the current binary."
+msgstr "替换前会自动校验上传文件的 ELF 格式、路由器架构兼容性以及是否为 frpc 程序。"
+
+msgid "There are unapplied changes, save and apply them before renaming."
+msgstr "还有未应用的改动，请先保存并应用再改名"
+
+msgid "Unsaved"
+msgstr "未保存"
+
+msgid "Updating frpc and restarting instances…"
+msgstr "正在更新 frpc 并重启实例…"
+
+msgid "Upload an frpc binary or an official frp release archive (.tar.gz) matching this router architecture (%s)."
+msgstr "上传适配当前路由器架构（%s）的 frpc 二进制文件，或直接上传官方 frp 发布压缩包（.tar.gz）。"
+
+msgid "Upload frpc binary…"
+msgstr "上传 frpc 文件…"
+
+msgid "Uploaded binary cannot run on this router (architecture mismatch or unsupported binary)."
+msgstr "上传的二进制文件无法在当前路由器运行（架构不匹配或不受支持）。"
+
+msgid "Uploaded binary is not frpc (did you upload frps by mistake?)."
+msgstr "上传的程序不是 frpc（请检查是否误传了 frps）。"
+
+msgid "Uploaded file is missing or empty."
+msgstr "上传的文件缺失或为空。"
+
+msgid "Uploaded file is not a valid Linux ELF executable."
+msgstr "上传的文件不是有效的 Linux ELF 可执行文件。"
+
+msgid "Verifying binary"
+msgstr "正在校验程序"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "View live logs of each frpc instance."
+msgstr "实时查看各个 frpc 实例的运行日志。"
+
+msgid "Warnings and above"
+msgstr "警告及以上"
+
+msgid "Wrap lines"
+msgstr "自动换行"
+
+msgid "frpc binary is not installed yet. Upload an frpc binary or official .tar.gz release archive to run instances."
+msgstr "尚未安装 frpc 程序，请先上传 frpc 二进制文件或官方 .tar.gz 发布压缩包后才能启动实例。"
+
+msgid "frpc updated to %s. Running instances have been restarted."
+msgstr "frpc 已更新至 %s，正在运行的实例已自动重启。"
+
+msgid "unknown"
+msgstr "未知"

@@ -1,0 +1,46 @@
+{
+	"admin/services/easyfrpc": {
+		"title": "EasyFrpc",
+		"order": 60,
+		"action": {
+			"type": "firstchild"
+		},
+		"depends": {
+			"acl": [ "luci-app-easyfrpc" ],
+			"uci": { "easyfrpc": true }
+		}
+	},
+	"admin/services/easyfrpc/config": {
+		"title": "Configuration",
+		"order": 10,
+		"action": {
+			"type": "view",
+			"path": "easyfrpc/main"
+		},
+		"depends": {
+			"acl": [ "luci-app-easyfrpc" ]
+		}
+	},
+	"admin/services/easyfrpc/log": {
+		"title": "Log",
+		"order": 20,
+		"action": {
+			"type": "view",
+			"path": "easyfrpc/log"
+		},
+		"depends": {
+			"acl": [ "luci-app-easyfrpc" ]
+		}
+	},
+	"admin/services/easyfrpc/binary": {
+		"title": "Manual update",
+		"order": 30,
+		"action": {
+			"type": "view",
+			"path": "easyfrpc/binary"
+		},
+		"depends": {
+			"acl": [ "luci-app-easyfrpc" ]
+		}
+	}
+}

@@ -1,0 +1,14 @@
+#!/bin/sh
+[ -n "$IPKG_INSTROOT" ] || {
+	mkdir -p /etc/easyfrpc && chmod 700 /etc/easyfrpc
+	# 默认配置里的示例实例 main 还没有配置文件(全新安装)时放一份示例, 已有的不动
+	if [ "$(uci -q get easyfrpc.main)" = "instance" ] && [ ! -e /etc/easyfrpc/main/frpc.toml ]; then
+		/usr/libexec/easyfrpc/ctl mkdir main
+		cp /usr/share/easyfrpc/frpc.toml.example /etc/easyfrpc/main/frpc.toml
+		chmod 600 /etc/easyfrpc/main/frpc.toml
+	fi
+	/etc/init.d/easyfrpc enable
+	# 各实例 enabled=0 时 start 只注册触发器, 不真正拉起
+	/etc/init.d/easyfrpc start 2>/dev/null
+}
+exit 0

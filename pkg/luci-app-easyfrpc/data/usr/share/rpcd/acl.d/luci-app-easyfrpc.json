@@ -1,0 +1,28 @@
+{
+	"luci-app-easyfrpc": {
+		"description": "Grant access to EasyFrpc",
+		"read": {
+			"ubus": {
+				"service": [ "list" ],
+				"uci": [ "changes" ]
+			},
+			"file": {
+				"/etc/easyfrpc/*/*": [ "read" ],
+				"/sbin/logread": [ "exec" ]
+			},
+			"uci": [ "easyfrpc" ]
+		},
+		"write": {
+			"ubus": {
+				"luci": [ "setInitAction" ]
+			},
+			"file": {
+				"/etc/easyfrpc/*/*": [ "write" ],
+				"/tmp/easyfrpc-upload": [ "write" ],
+				"/etc/init.d/easyfrpc": [ "exec" ],
+				"/usr/libexec/easyfrpc/ctl": [ "exec" ]
+			},
+			"uci": [ "easyfrpc" ]
+		}
+	}
+}

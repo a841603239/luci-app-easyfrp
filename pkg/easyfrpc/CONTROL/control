@@ -1,0 +1,8 @@
+Package: easyfrpc
+Version: 1.1.1
+Architecture: all
+Maintainer: wilinz
+Section: net
+Priority: optional
+License: MIT
+Description: Manage multiple frp client instances on OpenWrt (upload frpc binary via LuCI)

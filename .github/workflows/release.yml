@@ -1,0 +1,317 @@
+name: Build & Release
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      format:
+        description: 'Package format (both = apk + ipk, apk = OpenWrt 25.12+, ipk = OpenWrt <= 24.10)'
+        type: choice
+        default: both
+        options:
+          - both
+          - apk
+          - ipk
+      version:
+        description: 'Package version (leave empty for auto, e.g. 1.2.0)'
+        type: string
+        default: ''
+      publish_release:
+        description: 'Publish GitHub Release (only for manual run)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-release-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve build parameters
+        id: cfg
+        env:
+          IN_FORMAT: ${{ inputs.format }}
+          IN_VERSION: ${{ inputs.version }}
+          IN_PUBLISH: ${{ inputs.publish_release }}
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            ver="${GITHUB_REF_NAME#v}"
+            fmt="both"
+            publish="true"
+            release_tag="${GITHUB_REF_NAME}"
+          else
+            ver="${IN_VERSION#v}"
+            [ -n "$ver" ] || ver="0.0.0_git$(date -u +%Y%m%d)-r${GITHUB_RUN_NUMBER}"
+            fmt="${IN_FORMAT:-both}"
+            if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] && [ "${IN_PUBLISH}" = "true" ]; then
+              publish="true"
+              release_tag="v${ver}"
+            else
+              publish="false"
+              release_tag=""
+            fi
+          fi
+          {
+            echo "version=${ver}"
+            echo "format=${fmt}"
+            echo "publish=${publish}"
+            echo "release_tag=${release_tag}"
+          } >> "$GITHUB_OUTPUT"
+          echo "version=${ver}, format=${fmt}, publish=${publish}, release_tag=${release_tag}"
+
+      - name: Lint scripts, JSON, JS and translations
+        run: |
+          set -euo pipefail
+
+          echo "==> Checking shell scripts"
+          bash -n build.sh
+          sh -n pkg/easyfrpc/data/etc/init.d/easyfrpc
+          sh -n pkg/easyfrpc/data/usr/libexec/easyfrpc/ctl
+          sh -n pkg/easyfrpc/CONTROL/postinst
+          sh -n pkg/easyfrpc/CONTROL/prerm
+          sh -n pkg/luci-app-easyfrpc/CONTROL/postinst
+
+          echo "==> Checking JSON manifests"
+          python3 -m json.tool pkg/luci-app-easyfrpc/data/usr/share/luci/menu.d/luci-app-easyfrpc.json >/dev/null
+          python3 -m json.tool pkg/luci-app-easyfrpc/data/usr/share/rpcd/acl.d/luci-app-easyfrpc.json >/dev/null
+
+          echo "==> Checking LuCI JS syntax"
+          find pkg/luci-app-easyfrpc/data/www/luci-static/resources -name '*.js' -print0 | while IFS= read -r -d '' f; do
+            node -e 'const fs = require("fs"); new Function(fs.readFileSync(process.argv[1], "utf8"));' "$f"
+            echo "  OK: $f"
+          done
+
+          echo "==> Checking PO translations"
+          python3 - <<'PY'
+          import glob, json, re
+
+          with open('po/zh_Hans/easyfrpc.po', 'r', encoding='utf-8') as f:
+              po_txt = f.read()
+          lines = po_txt.splitlines()
+          msgids = [l.strip() for l in lines if l.startswith('msgid "') and l.strip() != 'msgid ""']
+          msgstrs = [l.strip() for l in lines if l.startswith('msgstr "') and l.strip() != 'msgstr ""']
+          assert len(msgids) == len(msgstrs), f'msgid/msgstr mismatch: {len(msgids)} vs {len(msgstrs)}'
+          assert len(msgids) == len(set(msgids)), 'Duplicate msgid found in easyfrpc.po'
+
+          po_set = {m.group(1).replace('\\"', '"') for m in re.finditer(r'^msgid "(.+)"$', po_txt, re.M)}
+          used = set()
+          for p in glob.glob('pkg/luci-app-easyfrpc/data/www/luci-static/resources/view/easyfrpc/*.js'):
+              txt = open(p, encoding='utf-8').read()
+              for m in re.finditer(r"_\('((?:\\'|[^'])*)'\)", txt):
+                  used.add(m.group(1).replace("\\'", "'"))
+          with open('pkg/luci-app-easyfrpc/data/usr/share/luci/menu.d/luci-app-easyfrpc.json', encoding='utf-8') as mf:
+              for v in json.load(mf).values():
+                  if 'title' in v:
+                      used.add(v['title'])
+
+          missing = sorted(used - po_set - {'EasyFrpc'})
+          assert not missing, f'Missing translations in easyfrpc.po: {missing}'
+          print(f'  OK: po/zh_Hans/easyfrpc.po ({len(msgids)} entries, all UI strings covered)')
+          PY
+
+      - name: Install apk-tools v3
+        if: steps.cfg.outputs.format != 'ipk'
+        run: |
+          set -euo pipefail
+          apk_dir="${RUNNER_TEMP}/apk-tools"
+          mkdir -p "$apk_dir"
+          if docker run --rm -v "${apk_dir}:/out" alpine:3.23 sh -c \
+            'apk add --no-cache apk-tools-static >/dev/null && cp /sbin/apk.static /out/apk && chmod 0755 /out/apk'; then
+            echo "Extracted apk.static from alpine:3.23"
+          else
+            echo "Fallback: building apk-tools v3 from source"
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq meson ninja-build pkg-config libssl-dev zlib1g-dev libzstd-dev
+            git clone --depth 1 --branch v3.0.0 https://gitlab.alpinelinux.org/alpine/apk-tools.git "${apk_dir}/src"
+            meson setup "${apk_dir}/src/build" "${apk_dir}/src" -Ddocs=disabled -Dhelp=disabled -Dlua=disabled -Dpython=disabled
+            ninja -C "${apk_dir}/src/build" src/apk
+            cp "${apk_dir}/src/build/src/apk" "${apk_dir}/apk"
+            chmod 0755 "${apk_dir}/apk"
+          fi
+          "${apk_dir}/apk" --version
+          "${apk_dir}/apk" --version | grep -Eq 'apk-tools 3\.'
+
+      - name: Build packages
+        env:
+          VERSION: ${{ steps.cfg.outputs.version }}
+          PKG_FORMAT: ${{ steps.cfg.outputs.format }}
+          APK_BIN: ${{ runner.temp }}/apk-tools/apk
+          APK_SUDO: '1'
+        run: |
+          set -euo pipefail
+          chmod +x build.sh
+          ./build.sh
+          shopt -s nullglob
+          (
+            cd out
+            pkgs=( *.apk *.ipk )
+            [ "${#pkgs[@]}" -gt 0 ] || { echo "No packages generated!" >&2; exit 1; }
+            sha256sum "${pkgs[@]}" > SHA256SUMS
+            cat SHA256SUMS
+          )
+
+      - name: Verify packages
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+
+          if [ "${{ steps.cfg.outputs.format }}" != "apk" ]; then
+            ipks=( out/*.ipk )
+            [ "${#ipks[@]}" -eq 2 ] || { echo "Expected 2 .ipk packages, got ${#ipks[@]}" >&2; exit 1; }
+            for f in "${ipks[@]}"; do
+              echo "=== Verify IPK: $f ==="
+              tar -tzf "$f"
+              tmp="$(mktemp -d)"
+              tar -xzf "$f" -C "$tmp" ./data.tar.gz
+              contents="$(tar -tzf "$tmp/data.tar.gz")"
+              echo "$contents"
+              case "$(basename "$f")" in
+                easyfrpc_*)
+                  echo "$contents" | grep -q 'etc/init.d/easyfrpc'
+                  echo "$contents" | grep -q 'usr/libexec/easyfrpc/ctl'
+                  ;;
+                luci-app-easyfrpc_*)
+                  ! echo "$contents" | grep -q 'resources/easyfrpc/common.js'
+                  echo "$contents" | grep -q 'usr/share/luci/menu.d/luci-app-easyfrpc.json'
+                  echo "$contents" | grep -q 'usr/share/rpcd/acl.d/luci-app-easyfrpc.json'
+                  echo "$contents" | grep -q 'www/luci-static/resources/view/easyfrpc/main.js'
+                  echo "$contents" | grep -q 'www/luci-static/resources/view/easyfrpc/log.js'
+                  echo "$contents" | grep -q 'www/luci-static/resources/view/easyfrpc/binary.js'
+                  echo "$contents" | grep -q 'usr/lib/lua/luci/i18n/easyfrpc.zh-cn.lmo'
+                  ;;
+              esac
+              rm -rf "$tmp"
+            done
+          fi
+
+          if [ "${{ steps.cfg.outputs.format }}" != "ipk" ]; then
+            apks=( out/*.apk )
+            [ "${#apks[@]}" -eq 2 ] || { echo "Expected 2 .apk packages, got ${#apks[@]}" >&2; exit 1; }
+            for f in "${apks[@]}"; do
+              echo "=== Verify APK (adbdump): $f ==="
+              dump="$("${RUNNER_TEMP}/apk-tools/apk" adbdump "$f")"
+              echo "$dump"
+              case "$(basename "$f")" in
+                easyfrpc_*)
+                  echo "$dump" | grep -q 'name: ctl'
+                  ;;
+                luci-app-easyfrpc_*)
+                  ! echo "$dump" | grep -q 'name: common.js'
+                  echo "$dump" | grep -q 'name: main.js'
+                  echo "$dump" | grep -q 'name: log.js'
+                  echo "$dump" | grep -q 'name: binary.js'
+                  echo "$dump" | grep -q 'name: easyfrpc.zh-cn.lmo'
+                  ;;
+              esac
+            done
+          fi
+
+      - name: Write job summary
+        run: |
+          set -euo pipefail
+          {
+            echo "## EasyFrpc Build Summary"
+            echo ""
+            echo "- **Version**: \`${{ steps.cfg.outputs.version }}\`"
+            echo "- **Format**: \`${{ steps.cfg.outputs.format }}\`"
+            echo "- **Commit**: \`${GITHUB_SHA::7}\`"
+            echo ""
+            echo "### Artifacts"
+            echo ""
+            echo "| File | Size |"
+            echo "| :--- | ---: |"
+            shopt -s nullglob
+            for f in out/*.apk out/*.ipk; do
+              size="$(du -h "$f" | awk '{print $1}')"
+              echo "| \`$(basename "$f")\` | ${size} |"
+            done
+            echo ""
+            echo "### SHA-256"
+            echo '```text'
+            cat out/SHA256SUMS
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: easyfrpc-${{ steps.cfg.outputs.version }}-${{ steps.cfg.outputs.format }}
+          retention-days: 30
+          path: |
+            out/*.apk
+            out/*.ipk
+            out/SHA256SUMS
+          if-no-files-found: error
+
+      - name: Compose release notes
+        if: steps.cfg.outputs.publish == 'true'
+        env:
+          TAG: ${{ steps.cfg.outputs.release_tag }}
+        run: |
+          set -euo pipefail
+          hl=""
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            git fetch --force origin "refs/tags/${TAG}:refs/tags/${TAG}"
+            hl="$(git tag -l --format='%(contents:body)' "$TAG")"
+            [ -n "${hl//[[:space:]]/}" ] || hl="$(git tag -l --format='%(contents:subject)' "$TAG")"
+          fi
+          [ -n "${hl//[[:space:]]/}" ] || hl="$(git log -1 --format=%s)"
+
+          {
+            printf 'EasyFrpc — run multiple frp client instances on OpenWrt, with a LuCI interface. Architecture-independent packages (upload your own `frpc` binary or official `.tar.gz` archive in LuCI).\n\n'
+            printf '## Changes\n\n%s\n\n' "$hl"
+            cat <<'NOTES'
+          ## Install
+
+          Both packages are architecture-independent (`noarch` / `all`) and work on any OpenWrt CPU architecture.
+
+          ### OpenWrt 25.12+ (`apk`)
+
+          ```sh
+          apk add --allow-untrusted ./easyfrpc_*_noarch.apk ./luci-app-easyfrpc_*_noarch.apk
+          ```
+
+          ### OpenWrt <= 24.10 (`opkg`)
+
+          ```sh
+          opkg install easyfrpc_*_all.ipk luci-app-easyfrpc_*_all.ipk
+          ```
+
+          ### Upload `frpc` binary
+
+          After installation, open **LuCI → Services → EasyFrpc → Manual update** and upload the `frpc` binary (or official `frp_*_linux_*.tar.gz` release archive from [fatedier/frp](https://github.com/fatedier/frp/releases)) matching your router's architecture.
+
+          ## Checksums (SHA-256)
+
+          ```text
+          NOTES
+            cat out/SHA256SUMS
+            printf '```\n'
+          } > "${RUNNER_TEMP}/release-notes.md"
+          cat "${RUNNER_TEMP}/release-notes.md"
+
+      - name: Publish GitHub Release
+        if: steps.cfg.outputs.publish == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.cfg.outputs.release_tag }}
+          body_path: ${{ runner.temp }}/release-notes.md
+          files: |
+            out/*.apk
+            out/*.ipk
+            out/SHA256SUMS
