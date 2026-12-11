@@ -36,184 +36,26 @@ var EXAMPLE_TOML = [
 ].join('\n');
 
 var CSS = [
-	/* === Base Layout & Card === */
 	'.frpc-hidden { display: none !important }',
-	'.frpc-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace }',
-	'.frpc-shell { width: 100%; max-width: 920px; margin: 0 auto; box-sizing: border-box }',
-
-	'.frpc-card { border: 1px solid var(--border-color-medium, #d4d4d8); border-radius: 8px;' +
-		' margin: 0 0 12px; background: var(--background-color-high, #fff); overflow: hidden; box-sizing: border-box }',
-	'.frpc-card-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;' +
-		' gap: 8px 12px; padding: 10px 14px; background: var(--background-color-medium, #f5f5f5);' +
-		' border-bottom: 1px solid var(--border-color-low, #e5e5e5) }',
-	'.frpc-card-head h3 { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.4; word-break: break-all }',
-	'.frpc-card-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;' +
-		' gap: 8px 12px; padding: 8px 14px; background: var(--background-color-medium, #f5f5f5);' +
-		' border-top: 1px solid var(--border-color-low, #e5e5e5); font-size: 12px; color: var(--text-color-medium, #6b7280) }',
-
-	/* === Status Dots & Badges === */
-	'.frpc-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none }',
-	'.frpc-dot-ok { background: #16a34a; box-shadow: 0 0 0 2px color-mix(in srgb, #16a34a 20%, transparent) }',
-	'.frpc-dot-err { background: var(--error-color-medium, #dc2626); box-shadow: 0 0 0 2px color-mix(in srgb, #dc2626 18%, transparent) }',
-	'.frpc-dot-off { background: var(--text-color-medium, #9ca3af) }',
-
-	'.frpc-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px;' +
-		' border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap }',
-	'.frpc-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none }',
-	'.frpc-badge-ok { color: #16a34a; background: color-mix(in srgb, #16a34a 15%, transparent) }',
-	'.frpc-badge-ok::before { background: #16a34a }',
-	'.frpc-badge-err { color: var(--error-color-high, #dc2626); background: color-mix(in srgb, var(--error-color-high, #dc2626) 14%, transparent) }',
-	'.frpc-badge-err::before { background: var(--error-color-high, #dc2626) }',
-	'.frpc-badge-off { color: var(--text-color-medium, #6b7280); background: color-mix(in srgb, var(--text-color-medium, #6b7280) 15%, transparent) }',
-	'.frpc-badge-off::before { background: var(--text-color-medium, #6b7280) }',
-	'.frpc-badge-warn { color: var(--warn-color-high, #d97706); background: color-mix(in srgb, var(--warn-color-high, #f59e0b) 18%, transparent) }',
-	'.frpc-badge-warn::before { background: var(--warn-color-high, #f59e0b) }',
-
-	/* === Controls (Buttons, Inputs, Toggle Switch) === */
-	'button.frpc-btn, a.frpc-btn {' +
-		' display: inline-flex !important; align-items: center; justify-content: center; gap: 5px;' +
-		' height: 32px !important; min-height: 32px !important; padding: 0 12px !important; margin: 0 !important;' +
-		' box-sizing: border-box !important; border-radius: 6px !important;' +
-		' border: 1px solid var(--border-color-medium, #d4d4d8) !important;' +
-		' background: var(--background-color-high, #fff) !important; background-image: none !important;' +
-		' color: var(--text-color-highest, inherit) !important; text-shadow: none !important;' +
-		' box-shadow: none !important; text-decoration: none !important;' +
-		' font-size: 13px !important; font-weight: 500 !important; line-height: 1 !important;' +
-		' white-space: nowrap; cursor: pointer; vertical-align: middle;' +
-		' transition: background-color .15s ease, border-color .15s ease, color .15s ease, opacity .15s ease }',
-	'button.frpc-btn:not(:disabled):hover, a.frpc-btn:hover {' +
-		' border-color: var(--primary-color-high, #2563eb) !important;' +
-		' color: var(--primary-color-high, #2563eb) !important;' +
-		' background: color-mix(in srgb, var(--primary-color-high, #2563eb) 6%, var(--background-color-high, #fff)) !important }',
-	'button.frpc-btn:focus-visible, a.frpc-btn:focus-visible {' +
-		' outline: 2px solid var(--primary-color-high, #2563eb); outline-offset: 2px }',
-	'button.frpc-btn:disabled { opacity: .48 !important; cursor: not-allowed !important }',
-
-	'button.frpc-btn-sm, a.frpc-btn-sm {' +
-		' height: 28px !important; min-height: 28px !important; padding: 0 10px !important; font-size: 12.5px !important }',
-
-	'button.frpc-btn-primary, a.frpc-btn-primary {' +
-		' border-color: var(--primary-color-high, #2563eb) !important;' +
-		' background: var(--primary-color-high, #2563eb) !important;' +
-		' color: #fff !important }',
-	'button.frpc-btn-primary:not(:disabled):hover, a.frpc-btn-primary:hover {' +
-		' border-color: var(--primary-color-medium, #1d4ed8) !important;' +
-		' background: var(--primary-color-medium, #1d4ed8) !important;' +
-		' color: #fff !important }',
-
-	'button.frpc-btn-danger, a.frpc-btn-danger {' +
-		' border-color: color-mix(in srgb, var(--error-color-high, #dc2626) 45%, transparent) !important;' +
-		' background: color-mix(in srgb, var(--error-color-high, #dc2626) 8%, var(--background-color-high, #fff)) !important;' +
-		' color: var(--error-color-high, #dc2626) !important }',
-	'button.frpc-btn-danger:not(:disabled):hover, a.frpc-btn-danger:hover {' +
-		' border-color: var(--error-color-high, #dc2626) !important;' +
-		' background: var(--error-color-high, #dc2626) !important;' +
-		' color: #fff !important }',
-
-	'input.frpc-input {' +
-		' height: 32px !important; min-height: 32px !important; margin: 0 !important;' +
-		' padding: 0 10px !important; line-height: 30px !important; box-sizing: border-box !important;' +
-		' border: 1px solid var(--border-color-medium, #d4d4d8) !important; border-radius: 6px !important;' +
-		' background: var(--background-color-high, #fff) !important;' +
-		' color: var(--text-color-highest, inherit) !important;' +
-		' font-size: 13px !important; box-shadow: none !important; vertical-align: middle }',
-	'input.frpc-input:focus {' +
-		' outline: none !important; border-color: var(--primary-color-high, #2563eb) !important;' +
-		' box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary-color-high, #2563eb) 18%, transparent) !important }',
-	'input.frpc-input.frpc-input-err {' +
-		' border-color: var(--error-color-medium, #dc2626) !important;' +
-		' box-shadow: 0 0 0 2px color-mix(in srgb, var(--error-color-medium, #dc2626) 15%, transparent) !important }',
-
-	'.frpc-switch { display: inline-flex; align-items: center; gap: 7px; margin: 0; padding: 0;' +
-		' cursor: pointer; user-select: none; position: relative; font-size: 13px; line-height: 1 }',
-	'.frpc-switch.is-disabled { opacity: .5; cursor: not-allowed }',
-	'.frpc-switch > input[type="checkbox"] {' +
-		' position: absolute !important; opacity: 0 !important; width: 1px !important; height: 1px !important;' +
-		' margin: 0 !important; padding: 0 !important; pointer-events: none }',
-	'.frpc-switch-track { position: relative; display: inline-block; width: 36px; height: 20px; flex: none;' +
-		' border-radius: 999px; background: var(--border-color-high, #cbd5e1); transition: background-color .18s ease }',
-	'.frpc-switch-thumb { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;' +
-		' border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .22); transition: transform .18s ease }',
-	'.frpc-switch > input:checked + .frpc-switch-track { background: var(--primary-color-high, #2563eb) }',
-	'.frpc-switch > input:checked + .frpc-switch-track .frpc-switch-thumb { transform: translateX(16px) }',
-	'.frpc-switch > input:focus-visible + .frpc-switch-track {' +
-		' outline: 2px solid var(--primary-color-high, #2563eb); outline-offset: 2px }',
-	'.frpc-switch-label { font-size: 12.5px; font-weight: 500; color: var(--text-color-highest, inherit); white-space: nowrap }',
-
-	/* === Top Capsule Instance Bar === */
-	'.frpc-topbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;' +
-		' gap: 8px 12px; margin: 0 0 12px }',
-	'.frpc-pills { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; min-width: 0 }',
-	'button.frpc-pill {' +
-		' display: inline-flex !important; align-items: center; gap: 7px;' +
-		' height: 32px !important; min-height: 32px !important; padding: 0 13px !important; margin: 0 !important;' +
-		' box-sizing: border-box !important; border-radius: 999px !important;' +
-		' border: 1px solid var(--border-color-medium, #d4d4d8) !important;' +
-		' background: var(--background-color-high, #fff) !important; background-image: none !important;' +
-		' color: var(--text-color-highest, inherit) !important; box-shadow: none !important; text-shadow: none !important;' +
-		' font-size: 13px !important; font-weight: 500 !important; line-height: 1 !important;' +
-		' cursor: pointer; white-space: nowrap;' +
-		' transition: border-color .15s ease, background-color .15s ease, color .15s ease }',
-	'button.frpc-pill:hover { border-color: var(--primary-color-high, #2563eb) !important }',
-	'button.frpc-pill.active {' +
-		' border-color: var(--primary-color-high, #2563eb) !important;' +
-		' color: var(--primary-color-high, #2563eb) !important; font-weight: 600 !important;' +
-		' background: color-mix(in srgb, var(--primary-color-high, #2563eb) 10%, var(--background-color-high, #fff)) !important }',
-	'.frpc-pill-dirty { width: 6px; height: 6px; border-radius: 50%; flex: none; background: var(--warn-color-high, #f59e0b) }',
-
-	/* === Page Specific: Banner, Header, Editor, Empty & Modal === */
-	'.frpc-cfg-warn { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;' +
-		' width: 100%; box-sizing: border-box; gap: 10px; padding: 10px 14px; margin: 0 0 12px; border-radius: 8px;' +
-		' border: 1px solid color-mix(in srgb, var(--warn-color-high, #f59e0b) 40%, transparent);' +
-		' background: color-mix(in srgb, var(--warn-color-high, #f59e0b) 10%, transparent);' +
-		' color: var(--text-color-highest, inherit); font-size: 13px; line-height: 1.5 }',
-	'.frpc-cfg-warn-msg { flex: 1 1 260px; min-width: 0 }',
-
-	'.frpc-cfg-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0 }',
-	'.frpc-cfg-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-left: auto }',
-	'.frpc-cfg-sep { width: 1px; height: 18px; margin: 0 4px; background: var(--border-color-medium, #d4d4d8); flex: none }',
-
-	'textarea.frpc-cfg-editor {' +
-		' display: block !important; width: 100% !important; max-width: none !important; box-sizing: border-box !important;' +
-		' height: 340px; min-height: 200px; max-height: 620px; margin: 0 !important; padding: 12px 14px !important;' +
-		' border: 0 !important; border-radius: 0 !important; box-shadow: none !important;' +
-		' background: var(--background-color-high, #fff) !important; color: var(--text-color-highest, inherit) !important;' +
-		' resize: vertical !important; overflow: auto; tab-size: 2; scrollbar-width: thin;' +
-		' font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace !important;' +
-		' font-size: 13px !important; line-height: 1.65 !important }',
-	'textarea.frpc-cfg-editor:focus { outline: none !important; border: 0 !important; box-shadow: none !important }',
-
-	'.frpc-cfg-foot-left, .frpc-cfg-foot-right { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0 }',
-	'.frpc-cfg-path { word-break: break-all; font-size: 12px }',
-	'button.frpc-cfg-link {' +
-		' border: 0 !important; padding: 2px 6px !important; margin: 0 !important; height: auto !important; min-height: 0 !important;' +
-		' background: transparent !important; border-radius: 4px !important; box-shadow: none !important;' +
-		' color: var(--primary-color-high, #2563eb) !important; font-size: 12px !important; font-weight: 500 !important;' +
-		' line-height: 1.4 !important; cursor: pointer }',
-	'button.frpc-cfg-link:hover { background: color-mix(in srgb, var(--primary-color-high, #2563eb) 10%, transparent) !important }',
-
-	'.frpc-empty { padding: 40px 20px; text-align: center; border-radius: 8px;' +
-		' border: 1px dashed var(--border-color-medium, #d4d4d8);' +
-		' background: var(--background-color-high, #fff); color: var(--text-color-medium, #6b7280) }',
-	'.frpc-empty-title { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--text-color-highest, inherit) }',
-	'.frpc-empty-desc { margin: 0 0 16px; font-size: 13px; line-height: 1.6 }',
-
-	'.frpc-modal-desc { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: var(--text-color-high, inherit) }',
-	'.frpc-modal-label { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 600 }',
-	'.frpc-modal-field { display: flex; align-items: center; gap: 8px; margin: 0 0 6px }',
-	'.frpc-modal-field > input { flex: 1 1 auto; min-width: 0; width: 100% }',
-	'.frpc-modal-check { display: inline-flex; align-items: center; gap: 7px; margin: 8px 0 2px;' +
-		' font-size: 13px; cursor: pointer; user-select: none }',
-	'.frpc-modal-check > input { margin: 0 !important }',
-	'.frpc-modal-note { margin: 8px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--text-color-medium, #6b7280) }',
-	'.frpc-modal-err { color: var(--error-color-medium, #dc2626); font-size: 12.5px; min-height: 18px; margin: 4px 0 0 }',
-	'.frpc-modal-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px }',
-
-	'@media (max-width: 640px) {',
-	'  .frpc-cfg-actions { width: 100%; margin-left: 0; justify-content: flex-start }',
-	'  .frpc-cfg-sep { display: none }',
-	'  textarea.frpc-cfg-editor { height: 280px }',
-	'}'
+	'.frpc-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle }',
+	'.frpc-dot-ok { background: #16a34a }',
+	'.frpc-dot-err { background: #dc2626 }',
+	'.frpc-dot-off { background: #9ca3af }',
+	'.frpc-status-ok { color: #16a34a; font-weight: 700 }',
+	'.frpc-status-err { color: #dc2626; font-weight: 700 }',
+	'.frpc-status-off { opacity: .75; font-weight: 700 }',
+	'.frpc-dirty-tag { margin-left: 8px; color: #d97706; font-weight: 600; font-size: 90% }',
+	'.frpc-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 6px }',
+	'.frpc-editor-box { padding: 10px 14px 14px }',
+	'.frpc-editor-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px }',
+	'.frpc-editor-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 90%; opacity: .85 }',
+	'textarea.frpc-editor { width: 100%; min-height: 320px; resize: vertical; box-sizing: border-box;' +
+		' font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 13px; line-height: 1.6; tab-size: 2 }',
+	'.frpc-verify-pre { margin: 6px 0 0; white-space: pre-wrap; word-break: break-word;' +
+		' font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 12px }',
+	'.frpc-modal-row { margin: 10px 0 }',
+	'.frpc-modal-check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none }',
+	'.frpc-modal-err { color: #dc2626; min-height: 18px; margin-top: 4px; font-size: 90% }'
 ].join('\n');
 
 function instDir(sid) {
@@ -224,8 +66,25 @@ function confPath(sid) {
 	return instDir(sid) + '/frpc.toml';
 }
 
+function tmpConfPath(sid) {
+	return instDir(sid) + '/frpc.toml.tmp';
+}
+
+function stripAnsi(s) {
+	return (s || '').replace(/\x1b\[[0-9;]*m/g, '').trim();
+}
+
 function normContent(c) {
 	return (c || '').replace(/\r\n/g, '\n').trim();
+}
+
+function makeCheckbox(id, attrs) {
+	var p = Object.assign({ 'id': id, 'type': 'checkbox' }, attrs || {}),
+	    cb = E('input', p);
+	return {
+		node: E('span', { 'class': 'cbi-checkbox' }, [ cb, E('label', { 'for': id }) ]),
+		input: cb
+	};
 }
 
 function getStatusInfo(statusMap, sid, isEnabled) {
@@ -233,10 +92,10 @@ function getStatusInfo(statusMap, sid, isEnabled) {
 	    i = inst ? inst[sid] : null;
 
 	if (i && i.running)
-		return { state: 'ok', badgeText: _('Running') + ' · PID ' + i.pid };
+		return { state: 'ok', text: _('Running') + ' (PID ' + i.pid + ')' };
 	if (isEnabled)
-		return { state: 'err', badgeText: _('Not running') };
-	return { state: 'off', badgeText: _('Disabled') };
+		return { state: 'err', text: _('Not running') };
+	return { state: 'off', text: _('Disabled') };
 }
 
 function copyText(text, btn, idleLabel, doneLabel) {
@@ -335,6 +194,7 @@ return view.extend({
 				enabled: item.enabled,
 				savedConf: item.conf,
 				conf: item.conf,
+				verifyErr: '',
 				scrollTop: 0
 			};
 		});
@@ -348,13 +208,14 @@ return view.extend({
 			return !!st && (st.enabled !== st.savedEnabled || normContent(st.conf) !== st.savedConf);
 		}
 
-		var pillsEl = E('div', { 'class': 'frpc-pills', 'role': 'tablist' }),
-		    topBarEl, emptyEl, cardEl,
-		    titleEl = E('h3'),
-		    statusWrap = E('span'),
-		    dirtyBadge = E('span', { 'class': 'frpc-badge frpc-badge-warn frpc-hidden' }, _('Unsaved')),
-		    enableCb, restartBtn, renameBtn, deleteBtn,
-		    ta, pathEl = E('span', { 'class': 'frpc-cfg-path frpc-mono' }),
+		var tabMenuEl = E('ul', { 'class': 'cbi-tabmenu' }),
+		    tabBodyEl, emptyNodeEl, pageActionsEl,
+		    statusTextEl = E('span'),
+		    dirtyTagEl = E('span', { 'class': 'frpc-dirty-tag frpc-hidden' }, '(' + _('Unsaved') + ')'),
+		    enableField, enableCb,
+		    restartBtn, renameBtn, deleteBtn,
+		    verifyErrEl, verifyErrMsgEl = E('pre', { 'class': 'frpc-verify-pre' }),
+		    ta, pathEl = E('code'),
 		    copyPathBtn, tplBtn, lineCountEl = E('span'),
 		    resetBtn, saveBtn;
 
@@ -365,46 +226,67 @@ return view.extend({
 			tplBtn.classList.toggle('frpc-hidden', readonly || text.trim().length > 0);
 		}
 
-		function renderPills() {
-			dom.content(pillsEl, sids.map(function (sid) {
+		function renderTabs() {
+			var items = sids.map(function (sid) {
 				var st = states[sid],
 				    info = getStatusInfo(statusMap, sid, st.savedEnabled),
 				    active = (sid === currentSid),
-				    dirty = isDirty(sid);
+				    label = sid + (isDirty(sid) ? ' *' : '');
 
-				return E('button', {
-					'type': 'button',
-					'role': 'tab',
-					'aria-selected': active ? 'true' : 'false',
-					'class': 'frpc-pill' + (active ? ' active' : ''),
-					'click': function (ev) {
-						ev.preventDefault();
-						selectInstance(sid);
-					}
-				}, [
-					E('span', { 'class': 'frpc-dot frpc-dot-' + info.state, 'data-pill-dot': sid }),
-					sid,
-					E('span', {
-						'class': 'frpc-pill-dirty' + (dirty ? '' : ' frpc-hidden'),
-						'data-pill-dirty': sid,
-						'title': _('Unsaved')
-					})
+				return E('li', { 'class': active ? 'cbi-tab' : 'cbi-tab-disabled' }, [
+					E('a', {
+						'href': '#',
+						'click': function (ev) {
+							ev.preventDefault();
+							selectInstance(sid);
+						}
+					}, [
+						E('span', { 'class': 'frpc-dot frpc-dot-' + info.state, 'data-tab-dot': sid }),
+						E('span', { 'data-tab-label': sid }, label)
+					])
 				]);
-			}));
+			});
+
+			if (!readonly) {
+				items.push(E('li', { 'class': 'cbi-tab-disabled' }, [
+					E('a', {
+						'href': '#',
+						'click': function (ev) {
+							ev.preventDefault();
+							openAddModal();
+						}
+					}, '+ ' + _('Add instance'))
+				]));
+			}
+
+			dom.content(tabMenuEl, items);
+		}
+
+		function syncVerifyErrUi(sid) {
+			if (sid !== currentSid)
+				return;
+			var msg = (states[sid] && states[sid].verifyErr) || '';
+			verifyErrMsgEl.textContent = msg;
+			verifyErrEl.classList.toggle('frpc-hidden', !msg);
+		}
+
+		function setVerifyErr(sid, msg) {
+			if (states[sid])
+				states[sid].verifyErr = msg || '';
+			syncVerifyErrUi(sid);
 		}
 
 		function syncDirtyUi(sid) {
 			var dirty = isDirty(sid),
-			    pillDot = pillsEl.querySelector('[data-pill-dirty="' + sid + '"]');
+			    tabLabel = tabMenuEl.querySelector('[data-tab-label="' + sid + '"]');
 
-			if (pillDot)
-				pillDot.classList.toggle('frpc-hidden', !dirty);
+			if (tabLabel)
+				tabLabel.textContent = sid + (dirty ? ' *' : '');
 
 			if (sid !== currentSid)
 				return;
 
-			dirtyBadge.classList.toggle('frpc-hidden', !dirty);
-			resetBtn.classList.toggle('frpc-hidden', !dirty || readonly);
+			dirtyTagEl.classList.toggle('frpc-hidden', !dirty);
 			resetBtn.disabled = !dirty || saving || readonly;
 
 			if (!saving && savedTimer === null)
@@ -416,7 +298,7 @@ return view.extend({
 			sids.forEach(function (sid) {
 				var st = states[sid],
 				    info = getStatusInfo(statusMap, sid, st.savedEnabled),
-				    dot = pillsEl.querySelector('[data-pill-dot="' + sid + '"]');
+				    dot = tabMenuEl.querySelector('[data-tab-dot="' + sid + '"]');
 				if (dot)
 					dot.className = 'frpc-dot frpc-dot-' + info.state;
 			});
@@ -424,7 +306,8 @@ return view.extend({
 			if (currentSid && states[currentSid]) {
 				var cur = states[currentSid],
 				    curInfo = getStatusInfo(statusMap, currentSid, cur.savedEnabled);
-				dom.content(statusWrap, E('span', { 'class': 'frpc-badge frpc-badge-' + curInfo.state }, curInfo.badgeText));
+				statusTextEl.className = 'frpc-status-' + curInfo.state;
+				statusTextEl.textContent = curInfo.text;
 				restartBtn.disabled = readonly || saving || !cur.savedEnabled;
 				restartBtn.title = !cur.savedEnabled ? _('Enable and save this instance before restarting') : '';
 			}
@@ -432,12 +315,13 @@ return view.extend({
 
 		function syncShellVisibility() {
 			var hasAny = sids.length > 0;
-			topBarEl.classList.toggle('frpc-hidden', !hasAny);
-			cardEl.classList.toggle('frpc-hidden', !hasAny);
-			emptyEl.classList.toggle('frpc-hidden', hasAny);
+			tabMenuEl.classList.toggle('frpc-hidden', !hasAny);
+			tabBodyEl.classList.toggle('frpc-hidden', !hasAny);
+			pageActionsEl.classList.toggle('frpc-hidden', !hasAny);
+			emptyNodeEl.classList.toggle('frpc-hidden', hasAny);
 		}
 
-		function loadCard(sid) {
+		function loadPane(sid) {
 			syncShellVisibility();
 			if (!sid || !states[sid])
 				return;
@@ -449,16 +333,15 @@ return view.extend({
 			}
 			saveBtn.textContent = _('Save & Apply');
 
-			titleEl.textContent = sid;
 			pathEl.textContent = confPath(sid);
 			enableCb.checked = st.enabled;
-			enableCb.setAttribute('aria-checked', st.enabled ? 'true' : 'false');
 			ta.value = st.conf;
 			ta.scrollTop = st.scrollTop || 0;
 
 			updateLineMeta();
 			syncStatusUi();
 			syncDirtyUi(sid);
+			syncVerifyErrUi(sid);
 		}
 
 		function selectInstance(sid) {
@@ -469,8 +352,8 @@ return view.extend({
 
 			currentSid = sid;
 			saveTarget(sid);
-			renderPills();
-			loadCard(sid);
+			renderTabs();
+			loadPane(sid);
 		}
 
 		function refreshStatus() {
@@ -491,18 +374,25 @@ return view.extend({
 			    enChanged = (nextEn !== st.savedEnabled),
 			    p = Promise.resolve();
 
+			if (nextEn && !nextConf) {
+				setVerifyErr(sid, _('Configuration is empty. Fill in frpc.toml before enabling this instance.'));
+				return Promise.resolve();
+			}
+
 			if (savedTimer !== null) {
 				window.clearTimeout(savedTimer);
 				savedTimer = null;
 			}
+			setVerifyErr(sid, '');
 
 			saving = true;
 			saveBtn.disabled = true;
+			saveBtn.classList.add('spinning');
+			saveBtn.textContent = _('Saving…');
 			resetBtn.disabled = true;
 			renameBtn.disabled = true;
 			deleteBtn.disabled = true;
 			restartBtn.disabled = true;
-			saveBtn.textContent = _('Saving…');
 
 			if (confChanged) {
 				p = p.then(function () {
@@ -510,13 +400,38 @@ return view.extend({
 				}).then(function (res) {
 					if (res && res.code !== 0)
 						throw new Error((res.stderr || '').trim() || _('Operation failed'));
-					return fs.write(confPath(sid), nextConf ? nextConf + '\n' : '', 384);
+					return fs.write(tmpConfPath(sid), nextConf ? nextConf + '\n' : '', 384);
 				}).then(function () {
+					return fs.exec(CTL, [ 'check', sid ]);
+				}).then(function (res) {
+					if (res && res.code !== 0) {
+						var detail = stripAnsi(res.stderr || res.stdout);
+						if (res.code === 21 || res.code === 22) {
+							var vErr = new Error(detail || _('Configuration check failed'));
+							vErr.isVerify = true;
+							throw vErr;
+						}
+						throw new Error(detail || _('Operation failed'));
+					}
 					st.savedConf = nextConf;
 					st.conf = nextConf;
 					if (currentSid === sid && normContent(ta.value) === nextConf) {
 						ta.value = nextConf;
 						updateLineMeta();
+					}
+				});
+			} else if (enChanged && nextEn) {
+				p = p.then(function () {
+					return fs.exec(CTL, [ 'check', sid ]);
+				}).then(function (res) {
+					if (res && res.code !== 0) {
+						var detail = stripAnsi(res.stderr || res.stdout);
+						if (res.code === 21 || res.code === 22) {
+							var vErr = new Error(detail || _('Configuration check failed'));
+							vErr.isVerify = true;
+							throw vErr;
+						}
+						throw new Error(detail || _('Operation failed'));
 					}
 				});
 			}
@@ -536,6 +451,7 @@ return view.extend({
 				return new Promise(function (resolve) { window.setTimeout(resolve, 800); });
 			}).then(refreshStatus).then(function () {
 				saving = false;
+				saveBtn.classList.remove('spinning');
 				renameBtn.disabled = readonly;
 				deleteBtn.disabled = readonly;
 				syncStatusUi();
@@ -548,12 +464,16 @@ return view.extend({
 				syncDirtyUi(sid);
 			}).catch(function (err) {
 				saving = false;
+				saveBtn.classList.remove('spinning');
 				renameBtn.disabled = readonly;
 				deleteBtn.disabled = readonly;
 				saveBtn.textContent = _('Save & Apply');
 				syncStatusUi();
 				syncDirtyUi(sid);
-				notifyError(err);
+				if (err && err.isVerify)
+					setVerifyErr(sid, err.message);
+				else
+					notifyError(err);
 			});
 		}
 
@@ -563,7 +483,8 @@ return view.extend({
 				return;
 			st.enabled = st.savedEnabled;
 			st.conf = st.savedConf;
-			loadCard(sid);
+			st.verifyErr = '';
+			loadPane(sid);
 		}
 
 		function restartInstance(sid) {
@@ -571,17 +492,19 @@ return view.extend({
 			if (!st || readonly || !st.savedEnabled)
 				return;
 			restartBtn.disabled = true;
+			restartBtn.classList.add('spinning');
 			restartBtn.textContent = _('Restarting…');
 			return fs.exec('/etc/init.d/' + CONF, [ 'restart', sid ]).then(function () {
 				return new Promise(function (resolve) { window.setTimeout(resolve, 1000); });
 			}).then(refreshStatus).catch(notifyError).then(function () {
+				restartBtn.classList.remove('spinning');
 				restartBtn.textContent = _('Restart');
 				syncStatusUi();
 			});
 		}
 
 		function openAddModal() {
-			var input, errEl, exampleCb, submitBtn, cancelBtn;
+			var input, errEl, exBox, submitBtn, cancelBtn;
 
 			function validate(name) {
 				if (!name)
@@ -593,11 +516,6 @@ return view.extend({
 				return '';
 			}
 
-			function setErr(msg) {
-				errEl.textContent = msg || '';
-				input.classList.toggle('frpc-input-err', !!msg);
-			}
-
 			function submit(ev) {
 				if (ev)
 					ev.preventDefault();
@@ -605,17 +523,18 @@ return view.extend({
 				    msg = validate(name);
 
 				if (msg) {
-					setErr(msg);
+					errEl.textContent = msg;
 					input.focus();
 					return;
 				}
 
-				var withExample = exampleCb.checked,
+				var withExample = exBox.input.checked,
 				    initConf = '';
 
 				submitBtn.disabled = true;
+				submitBtn.classList.add('spinning');
 				cancelBtn.disabled = true;
-				setErr('');
+				errEl.textContent = '';
 
 				var step = withExample
 					? fs.exec(CTL, [ 'mkdir', name ]).then(function (res) {
@@ -639,6 +558,7 @@ return view.extend({
 						enabled: false,
 						savedConf: initConf,
 						conf: initConf,
+						verifyErr: '',
 						scrollTop: 0
 					};
 					ui.hideModal();
@@ -646,48 +566,49 @@ return view.extend({
 					return refreshStatus();
 				}).catch(function (err) {
 					submitBtn.disabled = false;
+					submitBtn.classList.remove('spinning');
 					cancelBtn.disabled = false;
-					setErr(err instanceof Error ? err.message : String(err));
+					errEl.textContent = err instanceof Error ? err.message : String(err);
 				});
 			}
 
 			input = E('input', {
 				'type': 'text',
-				'class': 'frpc-input',
+				'class': 'cbi-input-text',
+				'style': 'width:100%',
 				'placeholder': _('Instance name, e.g. office'),
 				'input': function () {
 					var val = input.value.trim();
-					setErr(val ? validate(val) : '');
+					errEl.textContent = val ? validate(val) : '';
 				},
 				'keydown': function (ev) { if (ev.key === 'Enter') submit(ev); }
 			});
-			exampleCb = E('input', { 'type': 'checkbox', 'checked': '' });
+			exBox = makeCheckbox('frpc-add-example', { 'checked': '' });
 			errEl = E('div', { 'class': 'frpc-modal-err' });
-			cancelBtn = E('button', { 'type': 'button', 'class': 'frpc-btn', 'click': ui.hideModal }, _('Cancel'));
-			submitBtn = E('button', { 'type': 'button', 'class': 'frpc-btn frpc-btn-primary', 'click': submit }, _('Add instance'));
+			cancelBtn = E('button', { 'type': 'button', 'class': 'btn cbi-button', 'click': ui.hideModal }, _('Cancel'));
+			submitBtn = E('button', { 'type': 'button', 'class': 'btn cbi-button cbi-button-apply', 'click': submit }, _('Add instance'));
 
 			ui.showModal(_('Add instance'), [
-				E('label', { 'class': 'frpc-modal-label' }, _('Instance name')),
-				E('div', { 'class': 'frpc-modal-field' }, [ input ]),
-				errEl,
-				E('label', { 'class': 'frpc-modal-check' }, [
-					exampleCb,
-					_('Fill with example frpc.toml configuration')
+				E('div', { 'class': 'frpc-modal-row' }, [
+					E('label', { 'style': 'display:block; margin-bottom:6px; font-weight:700' }, _('Instance name')),
+					input,
+					errEl
 				]),
-				E('p', { 'class': 'frpc-modal-note' },
-					_('New instances start disabled until you enable and save them.')),
-				E('div', { 'class': 'frpc-modal-btns' }, [ cancelBtn, submitBtn ])
+				E('div', { 'class': 'frpc-modal-row' }, [
+					E('span', { 'class': 'frpc-modal-check' }, [
+						exBox.node,
+						E('label', { 'for': 'frpc-add-example', 'style': 'cursor:pointer' },
+							_('Fill with example frpc.toml configuration'))
+					])
+				]),
+				E('p', {}, _('New instances start disabled until you enable and save them.')),
+				E('div', { 'class': 'right frpc-btns', 'style': 'justify-content:flex-end' }, [ cancelBtn, submitBtn ])
 			]);
 			window.setTimeout(function () { input.focus(); }, 0);
 		}
 
 		function openRenameModal(sid) {
 			var input, errEl, submitBtn, cancelBtn;
-
-			function setErr(msg) {
-				errEl.textContent = msg || '';
-				input.classList.toggle('frpc-input-err', !!msg);
-			}
 
 			function submit(ev) {
 				if (ev)
@@ -698,18 +619,19 @@ return view.extend({
 					return;
 				}
 				if (!NAME_RE.test(next)) {
-					setErr(_('Instance names may only contain letters, digits and underscores'));
+					errEl.textContent = _('Instance names may only contain letters, digits and underscores');
 					input.focus();
 					return;
 				}
 				if (isDirty(sid)) {
-					setErr(_('There are unapplied changes, save and apply them before renaming.'));
+					errEl.textContent = _('There are unapplied changes, save and apply them before renaming.');
 					return;
 				}
 
 				submitBtn.disabled = true;
+				submitBtn.classList.add('spinning');
 				cancelBtn.disabled = true;
-				setErr('');
+				errEl.textContent = '';
 
 				fs.exec(CTL, [ 'rename', sid, next ]).then(function (res) {
 					if (res.code !== 0) {
@@ -735,29 +657,33 @@ return view.extend({
 					});
 				}).catch(function (err) {
 					submitBtn.disabled = false;
+					submitBtn.classList.remove('spinning');
 					cancelBtn.disabled = false;
-					setErr(err instanceof Error ? err.message : String(err));
+					errEl.textContent = err instanceof Error ? err.message : String(err);
 					input.focus();
 				});
 			}
 
 			input = E('input', {
 				'type': 'text',
-				'class': 'frpc-input',
+				'class': 'cbi-input-text',
+				'style': 'width:100%',
 				'value': sid,
-				'input': function () { setErr(''); },
+				'input': function () { errEl.textContent = ''; },
 				'keydown': function (ev) { if (ev.key === 'Enter') submit(ev); }
 			});
 			errEl = E('div', { 'class': 'frpc-modal-err' });
-			cancelBtn = E('button', { 'type': 'button', 'class': 'frpc-btn', 'click': ui.hideModal }, _('Cancel'));
-			submitBtn = E('button', { 'type': 'button', 'class': 'frpc-btn frpc-btn-primary', 'click': submit }, _('Rename'));
+			cancelBtn = E('button', { 'type': 'button', 'class': 'btn cbi-button', 'click': ui.hideModal }, _('Cancel'));
+			submitBtn = E('button', { 'type': 'button', 'class': 'btn cbi-button cbi-button-apply', 'click': submit }, _('Rename'));
 
 			ui.showModal(_('Rename instance'), [
-				E('p', { 'class': 'frpc-modal-desc' }, _('Renaming takes effect immediately and renames the config directory too.')),
-				E('label', { 'class': 'frpc-modal-label' }, _('New instance name')),
-				E('div', { 'class': 'frpc-modal-field' }, [ input ]),
-				errEl,
-				E('div', { 'class': 'frpc-modal-btns' }, [ cancelBtn, submitBtn ])
+				E('p', {}, _('Renaming takes effect immediately and renames the config directory too.')),
+				E('div', { 'class': 'frpc-modal-row' }, [
+					E('label', { 'style': 'display:block; margin-bottom:6px; font-weight:700' }, _('New instance name')),
+					input,
+					errEl
+				]),
+				E('div', { 'class': 'right frpc-btns', 'style': 'justify-content:flex-end' }, [ cancelBtn, submitBtn ])
 			]);
 			window.setTimeout(function () {
 				input.focus();
@@ -766,15 +692,22 @@ return view.extend({
 		}
 
 		function openDeleteModal(sid) {
-			var cancelBtn, delBtn;
+			var purgeBox = makeCheckbox('frpc-del-purge', { 'checked': '' }),
+			    cancelBtn, delBtn;
 
 			function confirmDelete() {
+				var purge = purgeBox.input.checked;
 				cancelBtn.disabled = true;
 				delBtn.disabled = true;
+				delBtn.classList.add('spinning');
+				purgeBox.input.disabled = true;
 
 				uci.remove(CONF, sid);
 				commitUci().then(function () {
 					return fs.exec('/etc/init.d/' + CONF, [ 'reload' ]);
+				}).then(function () {
+					if (purge)
+						return fs.exec(CTL, [ 'rmdir', sid ]);
 				}).then(function () {
 					var idx = sids.indexOf(sid);
 					if (idx >= 0)
@@ -783,8 +716,8 @@ return view.extend({
 
 					currentSid = sids.length ? sids[Math.min(Math.max(idx, 0), sids.length - 1)] : '';
 					saveTarget(currentSid);
-					renderPills();
-					loadCard(currentSid);
+					renderTabs();
+					loadPane(currentSid);
 					ui.hideModal();
 					return refreshStatus();
 				}).catch(function (err) {
@@ -793,34 +726,39 @@ return view.extend({
 				});
 			}
 
-			cancelBtn = E('button', { 'type': 'button', 'class': 'frpc-btn', 'click': ui.hideModal }, _('Cancel'));
-			delBtn = E('button', { 'type': 'button', 'class': 'frpc-btn frpc-btn-danger', 'click': confirmDelete }, _('Delete'));
+			cancelBtn = E('button', { 'type': 'button', 'class': 'btn cbi-button', 'click': ui.hideModal }, _('Cancel'));
+			delBtn = E('button', { 'type': 'button', 'class': 'btn cbi-button cbi-button-remove', 'click': confirmDelete }, _('Delete'));
 
 			ui.showModal(_('Delete instance'), [
-				E('p', { 'class': 'frpc-modal-desc' },
-					_('Delete instance "%s"? Its config directory %s will be kept on disk.').format(sid, instDir(sid))),
-				E('div', { 'class': 'frpc-modal-btns' }, [ cancelBtn, delBtn ])
+				E('p', {}, _('Are you sure you want to delete instance "%s"?').format(sid)),
+				E('div', { 'class': 'frpc-modal-row' }, [
+					E('span', { 'class': 'frpc-modal-check' }, [
+						purgeBox.node,
+						E('label', { 'for': 'frpc-del-purge', 'style': 'cursor:pointer' },
+							_('Also delete config directory (%s)').format(instDir(sid)))
+					])
+				]),
+				E('p', { 'style': 'opacity:.8; font-size:90%' },
+					_('Uncheck to keep frpc.toml on disk for future reuse.')),
+				E('div', { 'class': 'right frpc-btns', 'style': 'justify-content:flex-end' }, [ cancelBtn, delBtn ])
 			]);
 		}
 
-		/* === Build View DOM === */
-		enableCb = E('input', {
-			'type': 'checkbox',
-			'role': 'switch',
+		/* === Native CBI Section DOM === */
+		enableField = makeCheckbox('frpc-enable-cb', {
 			'disabled': readonly ? '' : null,
 			'change': function (ev) {
 				if (!currentSid || !states[currentSid])
 					return;
-				var on = ev.target.checked;
-				ev.target.setAttribute('aria-checked', on ? 'true' : 'false');
-				states[currentSid].enabled = on;
+				states[currentSid].enabled = ev.target.checked;
 				syncDirtyUi(currentSid);
 			}
 		});
+		enableCb = enableField.input;
 
 		restartBtn = E('button', {
 			'type': 'button',
-			'class': 'frpc-btn frpc-btn-sm',
+			'class': 'btn cbi-button cbi-button-action',
 			'disabled': readonly ? '' : null,
 			'click': function (ev) {
 				ev.preventDefault();
@@ -831,7 +769,7 @@ return view.extend({
 
 		renameBtn = E('button', {
 			'type': 'button',
-			'class': 'frpc-btn frpc-btn-sm',
+			'class': 'btn cbi-button',
 			'disabled': readonly ? '' : null,
 			'click': function (ev) {
 				ev.preventDefault();
@@ -842,7 +780,7 @@ return view.extend({
 
 		deleteBtn = E('button', {
 			'type': 'button',
-			'class': 'frpc-btn frpc-btn-sm frpc-btn-danger',
+			'class': 'btn cbi-button cbi-button-remove',
 			'disabled': readonly ? '' : null,
 			'click': function (ev) {
 				ev.preventDefault();
@@ -853,7 +791,7 @@ return view.extend({
 
 		copyPathBtn = E('button', {
 			'type': 'button',
-			'class': 'frpc-cfg-link',
+			'class': 'btn cbi-button',
 			'click': function (ev) {
 				ev.preventDefault();
 				if (currentSid)
@@ -863,7 +801,7 @@ return view.extend({
 
 		tplBtn = E('button', {
 			'type': 'button',
-			'class': 'frpc-cfg-link',
+			'class': 'btn cbi-button',
 			'click': function (ev) {
 				ev.preventDefault();
 				if (!currentSid || !states[currentSid] || readonly)
@@ -876,8 +814,14 @@ return view.extend({
 			}
 		}, _('Insert example'));
 
+		verifyErrEl = E('div', { 'class': 'alert-message error danger frpc-hidden', 'style': 'margin:10px 14px 0' }, [
+			E('strong', {}, _('Configuration check failed')),
+			verifyErrMsgEl
+		]);
+
 		ta = E('textarea', {
-			'class': 'frpc-cfg-editor',
+			'class': 'cbi-input-textarea frpc-editor',
+			'rows': '16',
 			'wrap': 'off',
 			'spellcheck': 'false',
 			'autocomplete': 'off',
@@ -913,9 +857,75 @@ return view.extend({
 			}
 		});
 
+		tabBodyEl = E('div', { 'class': 'cbi-section-node cbi-section-node-tabbed' }, [
+			E('div', { 'class': 'cbi-value' }, [
+				E('label', { 'class': 'cbi-value-title' }, _('Status')),
+				E('div', { 'class': 'cbi-value-field' }, [ statusTextEl, dirtyTagEl ])
+			]),
+			E('div', { 'class': 'cbi-value' }, [
+				E('label', { 'class': 'cbi-value-title', 'for': 'frpc-enable-cb' }, _('Enable')),
+				E('div', { 'class': 'cbi-value-field' }, [ enableField.node ])
+			]),
+			E('div', { 'class': 'cbi-value' }, [
+				E('label', { 'class': 'cbi-value-title' }, _('Actions')),
+				E('div', { 'class': 'cbi-value-field' }, [
+					E('div', { 'class': 'frpc-btns' }, [
+						restartBtn,
+						E('button', {
+							'type': 'button',
+							'class': 'btn cbi-button',
+							'click': function (ev) {
+								ev.preventDefault();
+								if (!currentSid)
+									return;
+								saveTarget(currentSid);
+								window.location.href = L.url('admin/services/easyfrpc/log') + '#' + encodeURIComponent(currentSid);
+							}
+						}, _('Log')),
+						renameBtn,
+						deleteBtn
+					])
+				])
+			]),
+			verifyErrEl,
+			E('div', { 'class': 'frpc-editor-box' }, [
+				E('div', { 'class': 'frpc-editor-bar' }, [
+					E('div', { 'class': 'frpc-editor-meta' }, [
+						pathEl,
+						lineCountEl
+					]),
+					E('div', { 'class': 'frpc-btns' }, [
+						tplBtn,
+						copyPathBtn
+					])
+				]),
+				ta
+			])
+		]);
+
+		emptyNodeEl = E('div', { 'class': 'cbi-section-node' }, [
+			E('div', { 'class': 'cbi-value' }, [
+				E('em', {}, _('No instances yet')),
+				E('div', { 'class': 'cbi-value-description' },
+					_('Create an instance to configure an independent frpc process and its frpc.toml file.'))
+			]),
+			E('div', { 'class': 'cbi-section-create' }, [
+				E('button', {
+					'type': 'button',
+					'class': 'btn cbi-button cbi-button-add',
+					'disabled': readonly ? '' : null,
+					'click': function (ev) {
+						ev.preventDefault();
+						openAddModal();
+					}
+				}, '+ ' + _('Add instance'))
+			])
+		]);
+
 		resetBtn = E('button', {
 			'type': 'button',
-			'class': 'frpc-btn frpc-btn-sm frpc-hidden',
+			'class': 'btn cbi-button cbi-button-reset',
+			'disabled': '',
 			'click': function (ev) {
 				ev.preventDefault();
 				if (currentSid)
@@ -925,7 +935,7 @@ return view.extend({
 
 		saveBtn = E('button', {
 			'type': 'button',
-			'class': 'frpc-btn frpc-btn-primary frpc-btn-sm',
+			'class': 'btn cbi-button cbi-button-apply',
 			'disabled': '',
 			'click': function (ev) {
 				ev.preventDefault();
@@ -934,105 +944,43 @@ return view.extend({
 			}
 		}, _('Save & Apply'));
 
-		topBarEl = E('div', { 'class': 'frpc-topbar' }, [
-			pillsEl,
-			E('button', {
-				'type': 'button',
-				'class': 'frpc-btn frpc-btn-primary frpc-btn-sm',
-				'disabled': readonly ? '' : null,
-				'click': function (ev) {
-					ev.preventDefault();
-					openAddModal();
-				}
-			}, '+ ' + _('Add instance'))
-		]);
+		pageActionsEl = E('div', { 'class': 'cbi-page-actions' }, [ resetBtn, ' ', saveBtn ]);
 
-		emptyEl = E('div', { 'class': 'frpc-empty' }, [
-			E('div', { 'class': 'frpc-empty-title' }, _('No instances yet')),
-			E('p', { 'class': 'frpc-empty-desc' },
-				_('Create an instance to configure an independent frpc process and its frpc.toml file.')),
-			E('button', {
-				'type': 'button',
-				'class': 'frpc-btn frpc-btn-primary',
-				'disabled': readonly ? '' : null,
-				'click': function (ev) {
-					ev.preventDefault();
-					openAddModal();
-				}
-			}, '+ ' + _('Add instance'))
-		]);
+		var mapChildren = [
+			E('h2', {}, _('EasyFrpc')),
+			E('div', { 'class': 'cbi-map-descr' },
+				_('Each instance runs as a separate frpc process with its config at /etc/easyfrpc/<name>/frpc.toml.') + ' ' +
+				_('Instances whose settings changed are restarted automatically on save.'))
+		];
 
-		cardEl = E('div', { 'class': 'frpc-card' }, [
-			E('div', { 'class': 'frpc-card-head' }, [
-				E('div', { 'class': 'frpc-cfg-title' }, [
-					titleEl,
-					statusWrap,
-					dirtyBadge
-				]),
-				E('div', { 'class': 'frpc-cfg-actions' }, [
-					E('label', { 'class': 'frpc-switch' + (readonly ? ' is-disabled' : '') }, [
-						enableCb,
-						E('span', { 'class': 'frpc-switch-track', 'aria-hidden': 'true' }, [
-							E('span', { 'class': 'frpc-switch-thumb' })
-						]),
-						E('span', { 'class': 'frpc-switch-label' }, _('Enable'))
-					]),
-					E('span', { 'class': 'frpc-cfg-sep', 'aria-hidden': 'true' }),
-					restartBtn,
-					E('button', {
-						'type': 'button',
-						'class': 'frpc-btn frpc-btn-sm',
-						'click': function (ev) {
-							ev.preventDefault();
-							if (!currentSid)
-								return;
-							saveTarget(currentSid);
-							window.location.href = L.url('admin/services/easyfrpc/log') + '#' + encodeURIComponent(currentSid);
-						}
-					}, _('Log')),
-					renameBtn,
-					deleteBtn
-				])
-			]),
-			ta,
-			E('div', { 'class': 'frpc-card-foot' }, [
-				E('div', { 'class': 'frpc-cfg-foot-left' }, [
-					pathEl,
-					copyPathBtn,
-					lineCountEl,
-					tplBtn
-				]),
-				E('div', { 'class': 'frpc-cfg-foot-right' }, [
-					resetBtn,
-					saveBtn
-				])
-			])
-		]);
-
-		var shellChildren = [];
 		if (binaryMissing) {
-			shellChildren.push(E('div', { 'class': 'frpc-cfg-warn' }, [
-				E('span', { 'class': 'frpc-cfg-warn-msg' },
-					_('frpc binary is not installed yet. Upload an frpc binary or official .tar.gz release archive to run instances.')),
-				E('a', {
-					'class': 'frpc-btn frpc-btn-primary frpc-btn-sm',
-					'href': L.url('admin/services/easyfrpc/binary')
-				}, _('Go to Manual update'))
+			mapChildren.push(E('div', { 'class': 'alert-message warning' }, [
+				E('p', {}, _('frpc binary is not installed yet. Upload an frpc binary or official .tar.gz release archive to run instances.')),
+				E('p', {}, [
+					E('a', {
+						'class': 'btn cbi-button cbi-button-action',
+						'href': L.url('admin/services/easyfrpc/binary')
+					}, _('Go to Manual update'))
+				])
 			]));
 		}
-		shellChildren.push(topBarEl, emptyEl, cardEl);
 
-		renderPills();
-		loadCard(currentSid);
+		mapChildren.push(
+			E('div', { 'class': 'cbi-section' }, [
+				tabMenuEl,
+				tabBodyEl,
+				emptyNodeEl
+			]),
+			pageActionsEl
+		);
+
+		renderTabs();
+		loadPane(currentSid);
 		poll.add(refreshStatus, 5);
 
 		return E([
 			E('style', {}, CSS),
-			E('h2', {}, _('EasyFrpc')),
-			E('div', { 'class': 'cbi-map-descr' },
-				_('Each instance runs as a separate frpc process with its config at /etc/easyfrpc/<name>/frpc.toml.') + ' ' +
-				_('Instances whose settings changed are restarted automatically on save.')),
-			E('div', { 'class': 'frpc-shell' }, shellChildren)
+			E('div', { 'class': 'cbi-map' }, mapChildren)
 		]);
 	},
 

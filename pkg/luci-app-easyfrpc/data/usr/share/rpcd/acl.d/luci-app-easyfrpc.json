@@ -3,8 +3,7 @@
 		"description": "Grant access to EasyFrpc",
 		"read": {
 			"ubus": {
-				"service": [ "list" ],
-				"uci": [ "changes" ]
+				"service": [ "list" ]
 			},
 			"file": {
 				"/etc/easyfrpc/*/*": [ "read" ],
@@ -13,9 +12,6 @@
 			"uci": [ "easyfrpc" ]
 		},
 		"write": {
-			"ubus": {
-				"luci": [ "setInitAction" ]
-			},
 			"file": {
 				"/etc/easyfrpc/*/*": [ "write" ],
 				"/tmp/easyfrpc-upload": [ "write" ],

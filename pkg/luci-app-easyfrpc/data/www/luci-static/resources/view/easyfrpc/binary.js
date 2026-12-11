@@ -9,76 +9,11 @@ var UPLOAD = '/tmp/easyfrpc-upload';
 var RELEASES_URL = 'https://github.com/fatedier/frp/releases';
 
 var CSS = [
-	/* === Base Layout & Card === */
-	'.frpc-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace }',
-	'.frpc-shell { width: 100%; max-width: 920px; margin: 0 auto; box-sizing: border-box }',
-
-	'.frpc-card { border: 1px solid var(--border-color-medium, #d4d4d8); border-radius: 8px;' +
-		' margin: 0 0 12px; background: var(--background-color-high, #fff); overflow: hidden; box-sizing: border-box }',
-	'.frpc-card-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;' +
-		' gap: 8px; padding: 10px 14px; background: var(--background-color-medium, #f5f5f5);' +
-		' border-bottom: 1px solid var(--border-color-low, #e5e5e5) }',
-	'.frpc-card-head h3 { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.4 }',
-	'.frpc-card-body { padding: 14px }',
-
-	/* === Badges & Buttons === */
-	'.frpc-badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px;' +
-		' border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap }',
-	'.frpc-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none }',
-	'.frpc-badge-ok { color: #16a34a; background: color-mix(in srgb, #16a34a 15%, transparent) }',
-	'.frpc-badge-ok::before { background: #16a34a }',
-	'.frpc-badge-err { color: var(--error-color-high, #dc2626); background: color-mix(in srgb, var(--error-color-high, #dc2626) 14%, transparent) }',
-	'.frpc-badge-err::before { background: var(--error-color-high, #dc2626) }',
-
-	'button.frpc-btn, a.frpc-btn {' +
-		' display: inline-flex !important; align-items: center; justify-content: center; gap: 5px;' +
-		' height: 32px !important; min-height: 32px !important; padding: 0 12px !important; margin: 0 !important;' +
-		' box-sizing: border-box !important; border-radius: 6px !important;' +
-		' border: 1px solid var(--border-color-medium, #d4d4d8) !important;' +
-		' background: var(--background-color-high, #fff) !important; background-image: none !important;' +
-		' color: var(--text-color-highest, inherit) !important; text-shadow: none !important;' +
-		' box-shadow: none !important; text-decoration: none !important;' +
-		' font-size: 13px !important; font-weight: 500 !important; line-height: 1 !important;' +
-		' white-space: nowrap; cursor: pointer; vertical-align: middle;' +
-		' transition: background-color .15s ease, border-color .15s ease, color .15s ease, opacity .15s ease }',
-	'button.frpc-btn:not(:disabled):hover, a.frpc-btn:hover {' +
-		' border-color: var(--primary-color-high, #2563eb) !important;' +
-		' color: var(--primary-color-high, #2563eb) !important;' +
-		' background: color-mix(in srgb, var(--primary-color-high, #2563eb) 6%, var(--background-color-high, #fff)) !important }',
-	'button.frpc-btn:focus-visible, a.frpc-btn:focus-visible {' +
-		' outline: 2px solid var(--primary-color-high, #2563eb); outline-offset: 2px }',
-	'button.frpc-btn:disabled { opacity: .48 !important; cursor: not-allowed !important }',
-
-	'button.frpc-btn-primary, a.frpc-btn-primary {' +
-		' border-color: var(--primary-color-high, #2563eb) !important;' +
-		' background: var(--primary-color-high, #2563eb) !important;' +
-		' color: #fff !important }',
-	'button.frpc-btn-primary:not(:disabled):hover, a.frpc-btn-primary:hover {' +
-		' border-color: var(--primary-color-medium, #1d4ed8) !important;' +
-		' background: var(--primary-color-medium, #1d4ed8) !important;' +
-		' color: #fff !important }',
-
-	/* === Page Specific: KV Grid, Upload & Modal === */
-	'.frpc-bin-kv { display: grid; grid-template-columns: 160px minmax(0, 1fr); row-gap: 10px; column-gap: 16px; align-items: baseline }',
-	'.frpc-bin-k { color: var(--text-color-medium, #6b7280); font-size: 13px }',
-	'.frpc-bin-v { min-width: 0; font-size: 13px; word-break: break-all }',
-	'.frpc-bin-desc { margin: 0 0 14px; color: var(--text-color-high, inherit); font-size: 13px; line-height: 1.6 }',
-	'.frpc-bin-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px }',
-	'.frpc-bin-tips { margin: 0; padding: 12px 14px 12px 28px; border-radius: 6px;' +
-		' background: var(--background-color-medium, #f5f5f5); color: var(--text-color-medium, #6b7280);' +
-		' font-size: 12.5px; line-height: 1.7 }',
-	'.frpc-bin-tips li { margin: 2px 0 }',
-	'.frpc-bin-confirm-kv { display: grid; grid-template-columns: 120px minmax(0, 1fr); row-gap: 8px; column-gap: 12px;' +
-		' padding: 12px 14px; margin: 10px 0; border-radius: 6px;' +
-		' background: var(--background-color-medium, #f5f5f5); border: 1px solid var(--border-color-low, #e5e5e5) }',
-	'.frpc-modal-note { margin: 8px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--text-color-medium, #6b7280) }',
-	'.frpc-modal-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px }',
-
-	'@media (max-width: 640px) {',
-	'  .frpc-bin-kv, .frpc-bin-confirm-kv { grid-template-columns: 1fr; row-gap: 4px }',
-	'  .frpc-bin-k { margin-top: 6px }',
-	'  .frpc-bin-k:first-child { margin-top: 0 }',
-	'}'
+	'.frpc-status-ok { color: #16a34a; font-weight: 700 }',
+	'.frpc-status-err { color: #dc2626; font-weight: 700 }',
+	'.frpc-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }',
+	'.frpc-break { word-break: break-all }',
+	'.frpc-tips { margin: 4px 0 0; padding-left: 20px; line-height: 1.7; opacity: .85 }'
 ].join('\n');
 
 function notifyError(err) {
@@ -118,6 +53,13 @@ function ctlError(res) {
 	}[res.code] || (res.stderr || '').trim() || _('Operation failed');
 }
 
+function kvRow(k, v) {
+	return E('tr', { 'class': 'tr' }, [
+		E('td', { 'class': 'td left', 'width': '33%' }, [ E('strong', {}, k) ]),
+		E('td', { 'class': 'td left frpc-break' }, Array.isArray(v) ? v : [ v ])
+	]);
+}
+
 return view.extend({
 	load: function () {
 		return L.resolveDefault(fs.exec(CTL, [ 'info' ]), {});
@@ -126,33 +68,22 @@ return view.extend({
 	render: function (infoRes) {
 		var readonly = typeof L.hasViewPermission === 'function' ? !L.hasViewPermission() : false,
 		    info = infoRes && infoRes.code === 0 ? parseKV(infoRes.stdout) : {},
-		    infoBody = E('div', { 'class': 'frpc-card-body' }),
-		    uploadDesc = E('p', { 'class': 'frpc-bin-desc' });
+		    infoWrap = E('div'),
+		    uploadDesc = E('div', { 'class': 'cbi-section-descr' });
 
 		function renderInfo(data) {
 			info = data || {};
 			uploadDesc.textContent = _('Upload an frpc binary or an official frp release archive (.tar.gz) matching this router architecture (%s).')
 				.format(info.arch || _('unknown'));
-			dom.content(infoBody, E('div', { 'class': 'frpc-bin-kv' }, [
-				E('div', { 'class': 'frpc-bin-k' }, _('Version')),
-				E('div', { 'class': 'frpc-bin-v' }, info.version
-					? E('span', { 'class': 'frpc-badge frpc-badge-ok' }, 'v' + info.version)
-					: E('span', { 'class': 'frpc-badge frpc-badge-err' }, _('Not installed'))),
-
-				E('div', { 'class': 'frpc-bin-k' }, _('Architecture')),
-				E('div', { 'class': 'frpc-bin-v frpc-mono' }, info.arch || '-'),
-
-				E('div', { 'class': 'frpc-bin-k' }, _('Binary path')),
-				E('div', { 'class': 'frpc-bin-v frpc-mono' }, info.path || '/usr/libexec/easyfrpc/frpc'),
-
-				E('div', { 'class': 'frpc-bin-k' }, _('File size')),
-				E('div', { 'class': 'frpc-bin-v' }, info.size && Number(info.size) > 0 ? formatBytes(info.size) : '-'),
-
-				E('div', { 'class': 'frpc-bin-k' }, _('Available space')),
-				E('div', { 'class': 'frpc-bin-v' }, info.avail && Number(info.avail) > 0 ? formatBytes(info.avail) : '-'),
-
-				E('div', { 'class': 'frpc-bin-k' }, 'SHA-256'),
-				E('div', { 'class': 'frpc-bin-v frpc-mono' }, info.sha256 || '-')
+			dom.content(infoWrap, E('table', { 'class': 'table' }, [
+				kvRow(_('Version'), info.version
+					? E('span', { 'class': 'frpc-status-ok' }, 'v' + info.version)
+					: E('span', { 'class': 'frpc-status-err' }, _('Not installed'))),
+				kvRow(_('Architecture'), E('code', {}, info.arch || '-')),
+				kvRow(_('Binary path'), E('code', {}, info.path || '/usr/libexec/easyfrpc/frpc')),
+				kvRow(_('File size'), info.size && Number(info.size) > 0 ? formatBytes(info.size) : '-'),
+				kvRow(_('Available space'), info.avail && Number(info.avail) > 0 ? formatBytes(info.avail) : '-'),
+				kvRow('SHA-256', E('code', {}, info.sha256 || '-'))
 			]));
 		}
 
@@ -166,7 +97,7 @@ return view.extend({
 		function showConfirmModal(staged) {
 			var curVer = info.version ? ('v' + info.version) : _('Not installed'),
 			    newVer = 'v' + staged.version,
-			    statusEl = E('p', { 'class': 'frpc-modal-note' },
+			    statusEl = E('p', {},
 				    _('All running frpc instances will be restarted to use the new binary.')),
 			    cancelBtn, applyBtn;
 
@@ -178,6 +109,7 @@ return view.extend({
 			function apply() {
 				cancelBtn.disabled = true;
 				applyBtn.disabled = true;
+				applyBtn.classList.add('spinning');
 				statusEl.className = 'spinning';
 				statusEl.textContent = _('Updating frpc and restarting instances…');
 
@@ -194,30 +126,23 @@ return view.extend({
 				});
 			}
 
-			cancelBtn = E('button', { 'type': 'button', 'class': 'frpc-btn', 'click': cancel }, _('Cancel'));
-			applyBtn = E('button', { 'type': 'button', 'class': 'frpc-btn frpc-btn-primary', 'click': apply }, _('Install update'));
+			cancelBtn = E('button', { 'type': 'button', 'class': 'btn cbi-button', 'click': cancel }, _('Cancel'));
+			applyBtn = E('button', { 'type': 'button', 'class': 'btn cbi-button cbi-button-apply', 'click': apply }, _('Install update'));
 
 			ui.showModal(_('Confirm frpc update'), [
-				E('div', { 'class': 'frpc-bin-confirm-kv' }, [
-					E('div', { 'class': 'frpc-bin-k' }, _('Version')),
-					E('div', { 'class': 'frpc-bin-v' }, [
-						E('span', { 'class': 'frpc-mono' }, curVer + ' → '),
-						E('strong', { 'class': 'frpc-mono' }, newVer)
+				E('table', { 'class': 'table' }, [
+					kvRow(_('Version'), [
+						E('code', {}, curVer + ' → '),
+						E('strong', {}, newVer)
 					]),
-
-					E('div', { 'class': 'frpc-bin-k' }, _('Source')),
-					E('div', { 'class': 'frpc-bin-v' }, staged.source === 'archive'
+					kvRow(_('Source'), staged.source === 'archive'
 						? _('Extracted from .tar.gz archive')
 						: _('Direct binary')),
-
-					E('div', { 'class': 'frpc-bin-k' }, _('File size')),
-					E('div', { 'class': 'frpc-bin-v' }, formatBytes(staged.size)),
-
-					E('div', { 'class': 'frpc-bin-k' }, 'SHA-256'),
-					E('div', { 'class': 'frpc-bin-v frpc-mono' }, staged.sha256 || '-')
+					kvRow(_('File size'), formatBytes(staged.size)),
+					kvRow('SHA-256', E('code', {}, staged.sha256 || '-'))
 				]),
 				statusEl,
-				E('div', { 'class': 'frpc-modal-btns' }, [ cancelBtn, applyBtn ])
+				E('div', { 'class': 'right frpc-btns', 'style': 'justify-content:flex-end; margin-top:12px' }, [ cancelBtn, applyBtn ])
 			]);
 		}
 
@@ -252,42 +177,42 @@ return view.extend({
 
 		return E([
 			E('style', {}, CSS),
-			E('h2', {}, _('EasyFrpc')),
-			E('div', { 'class': 'cbi-map-descr' },
-				_('Manage and manually update the frpc binary shared by all instances.')),
+			E('div', { 'class': 'cbi-map' }, [
+				E('h2', {}, _('EasyFrpc')),
+				E('div', { 'class': 'cbi-map-descr' },
+					_('Manage and manually update the frpc binary shared by all instances.')),
 
-			E('div', { 'class': 'frpc-shell' }, [
-				E('div', { 'class': 'frpc-card' }, [
-					E('div', { 'class': 'frpc-card-head' }, [
-						E('h3', {}, _('Current frpc binary'))
-					]),
-					infoBody
+				E('div', { 'class': 'cbi-section' }, [
+					E('h3', {}, _('Current frpc binary')),
+					infoWrap
 				]),
 
-				E('div', { 'class': 'frpc-card' }, [
-					E('div', { 'class': 'frpc-card-head' }, [
-						E('h3', {}, _('Manual update'))
-					]),
-					E('div', { 'class': 'frpc-card-body' }, [
-						uploadDesc,
-						E('div', { 'class': 'frpc-bin-actions' }, [
-							E('button', {
-								'type': 'button',
-								'class': 'frpc-btn frpc-btn-primary',
-								'disabled': readonly ? '' : null,
-								'click': handleUpload
-							}, _('Upload frpc binary…')),
-							E('a', {
-								'class': 'frpc-btn',
-								'href': RELEASES_URL,
-								'target': '_blank',
-								'rel': 'noopener noreferrer'
-							}, _('Download from GitHub Releases'))
+				E('div', { 'class': 'cbi-section' }, [
+					E('h3', {}, _('Manual update')),
+					uploadDesc,
+					E('div', { 'class': 'cbi-section-node' }, [
+						E('div', { 'class': 'cbi-value' }, [
+							E('div', { 'class': 'frpc-btns' }, [
+								E('button', {
+									'type': 'button',
+									'class': 'btn cbi-button cbi-button-action',
+									'disabled': readonly ? '' : null,
+									'click': handleUpload
+								}, _('Upload frpc binary…')),
+								E('a', {
+									'class': 'btn cbi-button',
+									'href': RELEASES_URL,
+									'target': '_blank',
+									'rel': 'noopener noreferrer'
+								}, _('Download from GitHub Releases'))
+							])
 						]),
-						E('ul', { 'class': 'frpc-bin-tips' }, [
-							E('li', {}, _('Supports both raw frpc executables and official frp_*_linux_*.tar.gz release packages.')),
-							E('li', {}, _('The uploaded file is verified (ELF format, architecture compatibility, and frpc identity) before replacing the current binary.')),
-							E('li', {}, _('All running instances will be restarted automatically after the update completes.'))
+						E('div', { 'class': 'cbi-value' }, [
+							E('ul', { 'class': 'frpc-tips' }, [
+								E('li', {}, _('Supports both raw frpc executables and official frp_*_linux_*.tar.gz release packages.')),
+								E('li', {}, _('The uploaded file is verified (ELF format, architecture compatibility, and frpc identity) before replacing the current binary.')),
+								E('li', {}, _('All running instances will be restarted automatically after the update completes.'))
+							])
 						])
 					])
 				])

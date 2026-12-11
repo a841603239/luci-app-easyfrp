@@ -89,13 +89,13 @@ Instance names may only contain letters, digits and underscores. Each enabled in
 ## LuCI
 
 - **Configuration tab**:
-  - Top horizontal instance capsule switcher (with live status dots and unsaved markers) alongside a `+ Add instance` modal (optionally pre-filled with an example `frpc.toml`).
-  - Unified card layout: header with an inline Enable toggle switch and quick actions (`Restart`, `Log`, `Rename`, `Delete`), a full-width TOML editor (with Tab indentation and `Ctrl/Cmd + S` shortcut), and an in-card footer with path copy, example template insertion, `Reset`, and `Save & Apply`.
-  - Saving writes the config file, commits UCI, and reloads the service; only instances that changed are restarted.
+  - Native LuCI secondary tabs (`.cbi-tabmenu`) for switching instances (showing live status dots and `*` unsaved markers) with an inline `+ Add instance` tab (optionally pre-filled with an example `frpc.toml`).
+  - Theme-native `.cbi-section` layout: standard `.cbi-value` rows for running status, Enable checkbox, and quick actions (`Restart`, `Log`, `Rename`, `Delete`), a full-width TOML editor (with Tab indentation and `Ctrl/Cmd + S` shortcut), and bottom `.cbi-page-actions` (`Reset` and `Save & Apply`).
+  - Saving validates the config via `frpc verify` first (when `frpc` is installed), atomically replaces `frpc.toml`, commits UCI, and reloads the service so only changed instances restart; validation errors are shown inline without overwriting the working config.
   - Adding, renaming, and deleting instances take effect immediately via modal dialogs; renaming is refused while the instance has unsaved edits.
-  - Deleting an instance keeps its config directory; recreating an instance with the same name reuses it.
+  - Deleting an instance removes its config directory by default (can be unchecked to keep `frpc.toml` on disk for future reuse).
 - **Log tab**:
-  - Shares the same top instance capsule switcher and unified card layout, featuring live instance status, quick jump to `Configuration`, level filter, keyword search highlight, `Follow` and `Wrap lines` switches, copy, download, and **Clear log** (up to the last 500 lines).
+  - Shares the same native `.cbi-tabmenu` instance switcher and `.cbi-section` container, with level filter, keyword search highlight, `Follow` and `Wrap lines` checkboxes, quick jump to `Configuration`, copy, download, and **Clear log** (up to the last 500 lines).
 - **Manual update tab**:
   - Displays current `frpc` version, router architecture, path, size, free flash space and SHA-256.
   - Uploads and validates new `frpc` binaries or `.tar.gz` archives before replacing and restarting running instances.

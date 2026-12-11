@@ -10,6 +10,9 @@ msgstr "%d 行"
 msgid "%s already exists"
 msgstr "%s 已存在"
 
+msgid "Actions"
+msgstr "实例操作"
+
 msgid "Add instance"
 msgstr "添加实例"
 
@@ -22,8 +25,14 @@ msgstr "所有正在运行的 frpc 实例都会重启以使用新版本程序。
 msgid "All running instances will be restarted automatically after the update completes."
 msgstr "更新完成后，所有正在运行的实例会自动重启。"
 
+msgid "Also delete config directory (%s)"
+msgstr "同时删除配置目录（%s）"
+
 msgid "Architecture"
 msgstr "系统架构"
+
+msgid "Are you sure you want to delete instance \"%s\"?"
+msgstr "确定要删除实例“%s”吗？"
 
 msgid "Available space"
 msgstr "可用空间"
@@ -45,6 +54,12 @@ msgstr "清空日志"
 
 msgid "Configuration"
 msgstr "配置"
+
+msgid "Configuration check failed"
+msgstr "配置校验未通过"
+
+msgid "Configuration is empty. Fill in frpc.toml before enabling this instance."
+msgstr "配置文件为空，请填写 frpc.toml 后再启用此实例。"
 
 msgid "Confirm frpc update"
 msgstr "确认更新 frpc"
@@ -69,9 +84,6 @@ msgstr "删除"
 
 msgid "Delete instance"
 msgstr "删除实例"
-
-msgid "Delete instance \"%s\"? Its config directory %s will be kept on disk."
-msgstr "确定删除实例“%s”？其配置目录 %s 会保留在磁盘上。"
 
 msgid "Direct binary"
 msgstr "直接上传的二进制文件"
@@ -232,6 +244,9 @@ msgstr "显示 %d / 共 %d 行"
 msgid "Source"
 msgstr "来源"
 
+msgid "Status"
+msgstr "运行状态"
+
 msgid "Supports both raw frpc executables and official frp_*_linux_*.tar.gz release packages."
 msgstr "支持直接上传 frpc 可执行文件，或直接上传官方 frp_*_linux_*.tar.gz 发布压缩包。"
 
@@ -240,6 +255,9 @@ msgstr "替换前会自动校验上传文件的 ELF 格式、路由器架构兼�
 
 msgid "There are unapplied changes, save and apply them before renaming."
 msgstr "还有未应用的改动，请先保存并应用再改名"
+
+msgid "Uncheck to keep frpc.toml on disk for future reuse."
+msgstr "取消勾选可保留磁盘上的 frpc.toml 以便后续复用。"
 
 msgid "Unsaved"
 msgstr "未保存"
