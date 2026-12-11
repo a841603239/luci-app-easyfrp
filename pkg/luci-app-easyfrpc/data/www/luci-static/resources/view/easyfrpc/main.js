@@ -37,24 +37,42 @@ var EXAMPLE_TOML = [
 
 var CSS = [
 	'.frpc-hidden { display: none !important }',
-	'.frpc-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle }',
-	'.frpc-dot-ok { background: #16a34a }',
-	'.frpc-dot-err { background: #dc2626 }',
-	'.frpc-dot-off { background: #9ca3af }',
+	'.frpc-map, .frpc-map .cbi-section, .frpc-map .cbi-section-node { text-align: left }',
+	'.frpc-map .cbi-tabmenu { justify-content: flex-start !important; text-align: left !important }',
+	'.frpc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 14px;' +
+		' border-bottom: 1px solid var(--border-color-low, rgba(128, 128, 128, .15)); text-align: left }',
+	'.frpc-row-label { width: 100px; flex: 0 0 100px; font-weight: 600; text-align: left; margin: 0 }',
+	'.frpc-row-field { flex: 1 1 220px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; text-align: left }',
+	'.frpc-empty-box { padding: 14px; text-align: left }',
+	'.frpc-empty-desc { margin: 6px 0 12px; opacity: .8 }',
+	'i.frpc-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; font-style: normal }',
+	'i.frpc-dot-ok { background: #16a34a }',
+	'i.frpc-dot-err { background: #dc2626 }',
+	'i.frpc-dot-off { background: #9ca3af }',
 	'.frpc-status-ok { color: #16a34a; font-weight: 700 }',
 	'.frpc-status-err { color: #dc2626; font-weight: 700 }',
 	'.frpc-status-off { opacity: .75; font-weight: 700 }',
 	'.frpc-dirty-tag { margin-left: 8px; color: #d97706; font-weight: 600; font-size: 90% }',
-	'.frpc-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 6px }',
-	'.frpc-editor-box { padding: 10px 14px 14px }',
-	'.frpc-editor-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px }',
-	'.frpc-editor-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 90%; opacity: .85 }',
-	'textarea.frpc-editor { width: 100%; min-height: 320px; resize: vertical; box-sizing: border-box;' +
+	'.frpc-btns { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px }',
+	'button.frpc-btn-blue { background: #2563eb !important; background-image: none !important; border-color: #2563eb !important; color: #fff !important; text-shadow: none !important }',
+	'button.frpc-btn-blue:not(:disabled):hover { background: #1d4ed8 !important; border-color: #1d4ed8 !important; color: #fff !important }',
+	'button.frpc-btn-orange { background: #d97706 !important; background-image: none !important; border-color: #d97706 !important; color: #fff !important; text-shadow: none !important }',
+	'button.frpc-btn-orange:not(:disabled):hover { background: #b45309 !important; border-color: #b45309 !important; color: #fff !important }',
+	'button.frpc-btn-red { background: #dc2626 !important; background-image: none !important; border-color: #dc2626 !important; color: #fff !important; text-shadow: none !important }',
+	'button.frpc-btn-red:not(:disabled):hover { background: #b91c1c !important; border-color: #b91c1c !important; color: #fff !important }',
+	'button.frpc-btn-blue:disabled, button.frpc-btn-orange:disabled, button.frpc-btn-red:disabled { opacity: .45 !important; cursor: not-allowed !important }',
+	'.frpc-editor-box { padding: 12px 14px 14px; text-align: left }',
+	'.frpc-editor-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px 12px; margin-top: 8px }',
+	'.frpc-editor-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 90%; opacity: .85 }',
+	'.frpc-verify-ok { color: #16a34a; font-weight: 600; font-size: 90% }',
+	'textarea.frpc-editor { display: block !important; width: 100% !important; max-width: 100% !important; min-height: 320px;' +
+		' resize: vertical; box-sizing: border-box; margin: 0; text-align: left;' +
 		' font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 13px; line-height: 1.6; tab-size: 2 }',
-	'.frpc-verify-pre { margin: 6px 0 0; white-space: pre-wrap; word-break: break-word;' +
+	'.frpc-verify-pre { margin: 6px 0 0; white-space: pre-wrap; word-break: break-word; text-align: left;' +
 		' font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 12px }',
-	'.frpc-modal-row { margin: 10px 0 }',
+	'.frpc-modal-row { margin: 10px 0; text-align: left }',
 	'.frpc-modal-check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none }',
+	'.frpc-modal-check > input[type="checkbox"], .frpc-row-field > input[type="checkbox"] { margin: 0; width: 16px; height: 16px; cursor: pointer }',
 	'.frpc-modal-err { color: #dc2626; min-height: 18px; margin-top: 4px; font-size: 90% }'
 ].join('\n');
 
@@ -79,10 +97,10 @@ function normContent(c) {
 }
 
 function makeCheckbox(id, attrs) {
-	var p = Object.assign({ 'id': id, 'type': 'checkbox' }, attrs || {}),
+	var p = Object.assign({ 'id': id, 'type': 'checkbox', 'class': 'cbi-input-checkbox' }, attrs || {}),
 	    cb = E('input', p);
 	return {
-		node: E('span', { 'class': 'cbi-checkbox' }, [ cb, E('label', { 'for': id }) ]),
+		node: cb,
 		input: cb
 	};
 }
@@ -96,26 +114,6 @@ function getStatusInfo(statusMap, sid, isEnabled) {
 	if (isEnabled)
 		return { state: 'err', text: _('Not running') };
 	return { state: 'off', text: _('Disabled') };
-}
-
-function copyText(text, btn, idleLabel, doneLabel) {
-	var finish = function () {
-		if (!btn)
-			return;
-		btn.textContent = doneLabel;
-		window.setTimeout(function () { btn.textContent = idleLabel; }, 1500);
-	};
-
-	if (navigator.clipboard && window.isSecureContext)
-		return navigator.clipboard.writeText(text).then(finish);
-
-	var ta = E('textarea', { 'style': 'position:fixed; left:-9999px; opacity:0' }, text);
-	document.body.appendChild(ta);
-	ta.select();
-	try { document.execCommand('copy'); } catch (e) {}
-	document.body.removeChild(ta);
-	finish();
-	return Promise.resolve();
 }
 
 function notifyError(err) {
@@ -185,7 +183,9 @@ return view.extend({
 		    states = {},
 		    currentSid = '',
 		    saving = false,
-		    savedTimer = null;
+		    checking = false,
+		    savedTimer = null,
+		    okTimer = null;
 
 		loadedList.forEach(function (item) {
 			sids.push(item.sid);
@@ -215,9 +215,18 @@ return view.extend({
 		    enableField, enableCb,
 		    restartBtn, renameBtn, deleteBtn,
 		    verifyErrEl, verifyErrMsgEl = E('pre', { 'class': 'frpc-verify-pre' }),
+		    verifyOkEl = E('span', { 'class': 'frpc-verify-ok frpc-hidden' }),
 		    ta, pathEl = E('code'),
-		    copyPathBtn, tplBtn, lineCountEl = E('span'),
+		    checkBtn, tplBtn, lineCountEl = E('span'),
 		    resetBtn, saveBtn;
+
+		function clearVerifyOk() {
+			if (okTimer !== null) {
+				window.clearTimeout(okTimer);
+				okTimer = null;
+			}
+			verifyOkEl.classList.add('frpc-hidden');
+		}
 
 		function updateLineMeta() {
 			var text = ta.value || '',
@@ -236,13 +245,14 @@ return view.extend({
 				return E('li', { 'class': active ? 'cbi-tab' : 'cbi-tab-disabled' }, [
 					E('a', {
 						'href': '#',
+						'data-tab-link': sid,
 						'click': function (ev) {
 							ev.preventDefault();
 							selectInstance(sid);
 						}
 					}, [
-						E('span', { 'class': 'frpc-dot frpc-dot-' + info.state, 'data-tab-dot': sid }),
-						E('span', { 'data-tab-label': sid }, label)
+						E('i', { 'class': 'frpc-dot frpc-dot-' + info.state, 'data-tab-dot': sid }),
+						label
 					])
 				]);
 			});
@@ -278,10 +288,10 @@ return view.extend({
 
 		function syncDirtyUi(sid) {
 			var dirty = isDirty(sid),
-			    tabLabel = tabMenuEl.querySelector('[data-tab-label="' + sid + '"]');
+			    tabLink = tabMenuEl.querySelector('[data-tab-link="' + sid + '"]');
 
-			if (tabLabel)
-				tabLabel.textContent = sid + (dirty ? ' *' : '');
+			if (tabLink && tabLink.lastChild)
+				tabLink.lastChild.nodeValue = sid + (dirty ? ' *' : '');
 
 			if (sid !== currentSid)
 				return;
@@ -331,6 +341,7 @@ return view.extend({
 				window.clearTimeout(savedTimer);
 				savedTimer = null;
 			}
+			clearVerifyOk();
 			saveBtn.textContent = _('Save & Apply');
 
 			pathEl.textContent = confPath(sid);
@@ -383,6 +394,7 @@ return view.extend({
 				window.clearTimeout(savedTimer);
 				savedTimer = null;
 			}
+			clearVerifyOk();
 			setVerifyErr(sid, '');
 
 			saving = true;
@@ -390,6 +402,7 @@ return view.extend({
 			saveBtn.classList.add('spinning');
 			saveBtn.textContent = _('Saving…');
 			resetBtn.disabled = true;
+			checkBtn.disabled = true;
 			renameBtn.disabled = true;
 			deleteBtn.disabled = true;
 			restartBtn.disabled = true;
@@ -452,6 +465,7 @@ return view.extend({
 			}).then(refreshStatus).then(function () {
 				saving = false;
 				saveBtn.classList.remove('spinning');
+				checkBtn.disabled = false;
 				renameBtn.disabled = readonly;
 				deleteBtn.disabled = readonly;
 				syncStatusUi();
@@ -465,6 +479,7 @@ return view.extend({
 			}).catch(function (err) {
 				saving = false;
 				saveBtn.classList.remove('spinning');
+				checkBtn.disabled = false;
 				renameBtn.disabled = readonly;
 				deleteBtn.disabled = readonly;
 				saveBtn.textContent = _('Save & Apply');
@@ -487,6 +502,57 @@ return view.extend({
 			loadPane(sid);
 		}
 
+		function checkTomlFormat(sid) {
+			var st = states[sid];
+			if (!st || checking || saving)
+				return Promise.resolve();
+
+			var content = normContent(st.conf);
+			clearVerifyOk();
+			setVerifyErr(sid, '');
+
+			if (!content) {
+				setVerifyErr(sid, _('Configuration content is empty.'));
+				return Promise.resolve();
+			}
+
+			checking = true;
+			checkBtn.disabled = true;
+			checkBtn.classList.add('spinning');
+			checkBtn.textContent = _('Checking…');
+
+			return fs.exec(CTL, [ 'mkdir', sid ]).then(function (res) {
+				if (res && res.code !== 0)
+					throw new Error((res.stderr || '').trim() || _('Operation failed'));
+				return fs.write(tmpConfPath(sid), content + '\n', 384);
+			}).then(function () {
+				return fs.exec(CTL, [ 'test', sid ]);
+			}).then(function (res) {
+				if (res && res.code !== 0) {
+					var detail = stripAnsi(res.stderr || res.stdout);
+					if (res.code === 23) {
+						setVerifyErr(sid, _('frpc binary is not installed yet. Upload an frpc binary or official .tar.gz release archive to run instances.'));
+						return;
+					}
+					setVerifyErr(sid, detail || _('Configuration check failed'));
+					return;
+				}
+				if (currentSid === sid) {
+					verifyOkEl.textContent = '✓ ' + _('TOML format is valid');
+					verifyOkEl.classList.remove('frpc-hidden');
+					okTimer = window.setTimeout(function () {
+						okTimer = null;
+						verifyOkEl.classList.add('frpc-hidden');
+					}, 3500);
+				}
+			}).catch(notifyError).then(function () {
+				checking = false;
+				checkBtn.disabled = false;
+				checkBtn.classList.remove('spinning');
+				checkBtn.textContent = _('Check TOML format');
+			});
+		}
+
 		function restartInstance(sid) {
 			var st = states[sid];
 			if (!st || readonly || !st.savedEnabled)
@@ -498,7 +564,7 @@ return view.extend({
 				return new Promise(function (resolve) { window.setTimeout(resolve, 1000); });
 			}).then(refreshStatus).catch(notifyError).then(function () {
 				restartBtn.classList.remove('spinning');
-				restartBtn.textContent = _('Restart');
+				restartBtn.textContent = _('Restart FRPC');
 				syncStatusUi();
 			});
 		}
@@ -758,46 +824,46 @@ return view.extend({
 
 		restartBtn = E('button', {
 			'type': 'button',
-			'class': 'btn cbi-button cbi-button-action',
+			'class': 'btn cbi-button frpc-btn-blue',
 			'disabled': readonly ? '' : null,
 			'click': function (ev) {
 				ev.preventDefault();
 				if (currentSid)
 					restartInstance(currentSid);
 			}
-		}, _('Restart'));
+		}, _('Restart FRPC'));
 
 		renameBtn = E('button', {
 			'type': 'button',
-			'class': 'btn cbi-button',
+			'class': 'btn cbi-button frpc-btn-orange',
 			'disabled': readonly ? '' : null,
 			'click': function (ev) {
 				ev.preventDefault();
 				if (currentSid)
 					openRenameModal(currentSid);
 			}
-		}, _('Rename'));
+		}, _('Rename instance'));
 
 		deleteBtn = E('button', {
 			'type': 'button',
-			'class': 'btn cbi-button cbi-button-remove',
+			'class': 'btn cbi-button frpc-btn-red',
 			'disabled': readonly ? '' : null,
 			'click': function (ev) {
 				ev.preventDefault();
 				if (currentSid)
 					openDeleteModal(currentSid);
 			}
-		}, _('Delete'));
+		}, _('Delete instance'));
 
-		copyPathBtn = E('button', {
+		checkBtn = E('button', {
 			'type': 'button',
-			'class': 'btn cbi-button',
+			'class': 'btn cbi-button cbi-button-action',
 			'click': function (ev) {
 				ev.preventDefault();
 				if (currentSid)
-					copyText(confPath(currentSid), copyPathBtn, _('Copy path'), _('Copied'));
+					checkTomlFormat(currentSid);
 			}
-		}, _('Copy path'));
+		}, _('Check TOML format'));
 
 		tplBtn = E('button', {
 			'type': 'button',
@@ -808,6 +874,7 @@ return view.extend({
 					return;
 				ta.value = EXAMPLE_TOML;
 				states[currentSid].conf = ta.value;
+				clearVerifyOk();
 				updateLineMeta();
 				syncDirtyUi(currentSid);
 				ta.focus();
@@ -832,6 +899,7 @@ return view.extend({
 				if (!currentSid || !states[currentSid])
 					return;
 				states[currentSid].conf = ta.value;
+				clearVerifyOk();
 				updateLineMeta();
 				syncDirtyUi(currentSid);
 			},
@@ -857,69 +925,53 @@ return view.extend({
 			}
 		});
 
-		tabBodyEl = E('div', { 'class': 'cbi-section-node cbi-section-node-tabbed' }, [
-			E('div', { 'class': 'cbi-value' }, [
-				E('label', { 'class': 'cbi-value-title' }, _('Status')),
-				E('div', { 'class': 'cbi-value-field' }, [ statusTextEl, dirtyTagEl ])
+		tabBodyEl = E('div', { 'class': 'cbi-section-node' }, [
+			E('div', { 'class': 'frpc-row' }, [
+				E('div', { 'class': 'frpc-row-label' }, _('Status')),
+				E('div', { 'class': 'frpc-row-field' }, [ statusTextEl, dirtyTagEl ])
 			]),
-			E('div', { 'class': 'cbi-value' }, [
-				E('label', { 'class': 'cbi-value-title', 'for': 'frpc-enable-cb' }, _('Enable')),
-				E('div', { 'class': 'cbi-value-field' }, [ enableField.node ])
+			E('div', { 'class': 'frpc-row' }, [
+				E('label', { 'class': 'frpc-row-label', 'for': 'frpc-enable-cb' }, _('Enable')),
+				E('div', { 'class': 'frpc-row-field' }, [ enableField.node ])
 			]),
-			E('div', { 'class': 'cbi-value' }, [
-				E('label', { 'class': 'cbi-value-title' }, _('Actions')),
-				E('div', { 'class': 'cbi-value-field' }, [
+			E('div', { 'class': 'frpc-row' }, [
+				E('div', { 'class': 'frpc-row-label' }, _('Actions')),
+				E('div', { 'class': 'frpc-row-field' }, [
 					E('div', { 'class': 'frpc-btns' }, [
 						restartBtn,
-						E('button', {
-							'type': 'button',
-							'class': 'btn cbi-button',
-							'click': function (ev) {
-								ev.preventDefault();
-								if (!currentSid)
-									return;
-								saveTarget(currentSid);
-								window.location.href = L.url('admin/services/easyfrpc/log') + '#' + encodeURIComponent(currentSid);
-							}
-						}, _('Log')),
 						renameBtn,
-						deleteBtn
+						deleteBtn,
+						checkBtn,
+						verifyOkEl
 					])
 				])
 			]),
 			verifyErrEl,
 			E('div', { 'class': 'frpc-editor-box' }, [
-				E('div', { 'class': 'frpc-editor-bar' }, [
+				ta,
+				E('div', { 'class': 'frpc-editor-foot' }, [
 					E('div', { 'class': 'frpc-editor-meta' }, [
 						pathEl,
 						lineCountEl
 					]),
-					E('div', { 'class': 'frpc-btns' }, [
-						tplBtn,
-						copyPathBtn
-					])
-				]),
-				ta
+					tplBtn
+				])
 			])
 		]);
 
-		emptyNodeEl = E('div', { 'class': 'cbi-section-node' }, [
-			E('div', { 'class': 'cbi-value' }, [
-				E('em', {}, _('No instances yet')),
-				E('div', { 'class': 'cbi-value-description' },
-					_('Create an instance to configure an independent frpc process and its frpc.toml file.'))
-			]),
-			E('div', { 'class': 'cbi-section-create' }, [
-				E('button', {
-					'type': 'button',
-					'class': 'btn cbi-button cbi-button-add',
-					'disabled': readonly ? '' : null,
-					'click': function (ev) {
-						ev.preventDefault();
-						openAddModal();
-					}
-				}, '+ ' + _('Add instance'))
-			])
+		emptyNodeEl = E('div', { 'class': 'frpc-empty-box' }, [
+			E('div', {}, [ E('em', {}, _('No instances yet')) ]),
+			E('p', { 'class': 'frpc-empty-desc' },
+				_('Create an instance to configure an independent frpc process and its frpc.toml file.')),
+			E('button', {
+				'type': 'button',
+				'class': 'btn cbi-button cbi-button-add',
+				'disabled': readonly ? '' : null,
+				'click': function (ev) {
+					ev.preventDefault();
+					openAddModal();
+				}
+			}, '+ ' + _('Add instance'))
 		]);
 
 		resetBtn = E('button', {
@@ -980,7 +1032,7 @@ return view.extend({
 
 		return E([
 			E('style', {}, CSS),
-			E('div', { 'class': 'cbi-map' }, mapChildren)
+			E('div', { 'class': 'cbi-map frpc-map' }, mapChildren)
 		]);
 	},
 

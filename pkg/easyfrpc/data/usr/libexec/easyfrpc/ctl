@@ -3,6 +3,7 @@
 #   ctl rename <旧名> <新名>   实例改名: UCI 段名与配置目录一起改, 然后 reload
 #   ctl mkdir <实例>           建实例配置目录(LuCI 写 frpc.toml 前调用, rpcd 不会自动建目录)
 #   ctl rmdir <实例>           删除实例配置目录与运行软链接
+#   ctl test <实例>            用 frpc verify 仅校验暂存配置语法(不覆盖现有 frpc.toml)
 #   ctl check <实例>           用 frpc verify 校验暂存或当前配置, 通过后原子落盘为 frpc.toml
 #   ctl info                   输出当前 frpc 二进制版本、架构、大小、剩余空间等信息
 #   ctl verify                 校验 /tmp/easyfrpc-upload (支持原始 frpc 或 .tar.gz) 并暂存
@@ -12,7 +13,7 @@
 #   2 名字非法, 3 旧实例不存在, 4 新实例已存在, 5 新配置目录已存在, 6 UCI 改名失败
 #   10 上传文件缺失或为空, 11 压缩包中未找到 frpc, 12 非法 ELF 可执行文件,
 #   13 二进制无法运行或架构不匹配, 14 上传的程序不是 frpc, 15 目标分区空间不足
-#   20 待校验配置文件不存在, 21 frpc verify 配置语法/参数校验未通过, 22 配置文件为空
+#   20 待校验配置文件不存在, 21 frpc verify 配置语法/参数校验未通过, 22 配置文件为空, 23 未安装 frpc 二进制
 CONFDIR=/etc/easyfrpc
 PROG=/usr/libexec/easyfrpc/frpc
 UPLOAD=/tmp/easyfrpc-upload
@@ -67,6 +68,21 @@ cmd_mkdir() {
 cmd_rmdir() {
 	check_name "$1"
 	rm -rf "$CONFDIR/$1" "/var/run/easyfrpc/frpc-$1"
+}
+
+cmd_test() {
+	local tmp dst out
+	check_name "$1"
+	tmp="$CONFDIR/$1/frpc.toml.tmp"
+	dst="$CONFDIR/$1/frpc.toml"
+	[ -s "$tmp" ] || { rm -f "$tmp"; fail 22 "config file is empty"; }
+	[ -x "$PROG" ] || { rm -f "$tmp"; fail 23 "frpc binary is not installed"; }
+	if ! out="$("$PROG" verify -c "$tmp" 2>&1)"; then
+		out="$(printf '%s\n' "$out" | sed "s|$tmp|$dst|g")"
+		rm -f "$tmp"
+		fail 21 "$out"
+	fi
+	rm -f "$tmp"
 }
 
 cmd_check() {
@@ -219,10 +235,11 @@ case "$1" in
 	rename)  shift; cmd_rename "$@" ;;
 	mkdir)   shift; cmd_mkdir "$@" ;;
 	rmdir)   shift; cmd_rmdir "$@" ;;
+	test)    shift; cmd_test "$@" ;;
 	check)   shift; cmd_check "$@" ;;
 	info)    cmd_info ;;
 	verify)  cmd_verify ;;
 	update)  cmd_update ;;
 	cleanup) cmd_cleanup ;;
-	*) echo "usage: $0 rename <old> <new> | mkdir <instance> | rmdir <instance> | check <instance> | info | verify | update | cleanup" >&2; exit 1 ;;
+	*) echo "usage: $0 rename <old> <new> | mkdir <instance> | rmdir <instance> | test <instance> | check <instance> | info | verify | update | cleanup" >&2; exit 1 ;;
 esac

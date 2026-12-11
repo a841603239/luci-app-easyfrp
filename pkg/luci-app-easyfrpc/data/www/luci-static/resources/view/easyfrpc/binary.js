@@ -9,11 +9,17 @@ var UPLOAD = '/tmp/easyfrpc-upload';
 var RELEASES_URL = 'https://github.com/fatedier/frp/releases';
 
 var CSS = [
+	'.frpc-map, .frpc-map .cbi-section, .frpc-map .cbi-section-descr { text-align: left }',
+	'.frpc-table { width: 100% }',
+	'.frpc-table .td, .frpc-table td { text-align: left !important; vertical-align: middle }',
+	'.frpc-table .frpc-col-k { width: 160px; white-space: nowrap }',
+	'.frpc-sec-body { padding: 4px 14px 14px; text-align: left }',
 	'.frpc-status-ok { color: #16a34a; font-weight: 700 }',
 	'.frpc-status-err { color: #dc2626; font-weight: 700 }',
-	'.frpc-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }',
+	'.frpc-btns { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px }',
 	'.frpc-break { word-break: break-all }',
-	'.frpc-tips { margin: 4px 0 0; padding-left: 20px; line-height: 1.7; opacity: .85 }'
+	'.frpc-tips { margin: 12px 0 0; padding-left: 18px; font-size: 12px !important; line-height: 1.65; color: var(--text-color-medium, #888) !important; text-align: left }',
+	'.frpc-tips li { font-size: 12px !important; color: var(--text-color-medium, #888) !important }'
 ].join('\n');
 
 function notifyError(err) {
@@ -55,7 +61,7 @@ function ctlError(res) {
 
 function kvRow(k, v) {
 	return E('tr', { 'class': 'tr' }, [
-		E('td', { 'class': 'td left', 'width': '33%' }, [ E('strong', {}, k) ]),
+		E('td', { 'class': 'td left frpc-col-k' }, [ E('strong', {}, k) ]),
 		E('td', { 'class': 'td left frpc-break' }, Array.isArray(v) ? v : [ v ])
 	]);
 }
@@ -75,7 +81,7 @@ return view.extend({
 			info = data || {};
 			uploadDesc.textContent = _('Upload an frpc binary or an official frp release archive (.tar.gz) matching this router architecture (%s).')
 				.format(info.arch || _('unknown'));
-			dom.content(infoWrap, E('table', { 'class': 'table' }, [
+			dom.content(infoWrap, E('table', { 'class': 'table frpc-table' }, [
 				kvRow(_('Version'), info.version
 					? E('span', { 'class': 'frpc-status-ok' }, 'v' + info.version)
 					: E('span', { 'class': 'frpc-status-err' }, _('Not installed'))),
@@ -97,7 +103,7 @@ return view.extend({
 		function showConfirmModal(staged) {
 			var curVer = info.version ? ('v' + info.version) : _('Not installed'),
 			    newVer = 'v' + staged.version,
-			    statusEl = E('p', {},
+			    statusEl = E('p', { 'style': 'text-align:left' },
 				    _('All running frpc instances will be restarted to use the new binary.')),
 			    cancelBtn, applyBtn;
 
@@ -130,12 +136,12 @@ return view.extend({
 			applyBtn = E('button', { 'type': 'button', 'class': 'btn cbi-button cbi-button-apply', 'click': apply }, _('Install update'));
 
 			ui.showModal(_('Confirm frpc update'), [
-				E('table', { 'class': 'table' }, [
+				E('table', { 'class': 'table frpc-table' }, [
 					kvRow(_('Version'), [
 						E('code', {}, curVer + ' → '),
 						E('strong', {}, newVer)
 					]),
-					kvRow(_('Source'), staged.source === 'archive'
+					kvRow(_('File source'), staged.source === 'archive'
 						? _('Extracted from .tar.gz archive')
 						: _('Direct binary')),
 					kvRow(_('File size'), formatBytes(staged.size)),
@@ -177,7 +183,7 @@ return view.extend({
 
 		return E([
 			E('style', {}, CSS),
-			E('div', { 'class': 'cbi-map' }, [
+			E('div', { 'class': 'cbi-map frpc-map' }, [
 				E('h2', {}, _('EasyFrpc')),
 				E('div', { 'class': 'cbi-map-descr' },
 					_('Manage and manually update the frpc binary shared by all instances.')),
@@ -190,29 +196,25 @@ return view.extend({
 				E('div', { 'class': 'cbi-section' }, [
 					E('h3', {}, _('Manual update')),
 					uploadDesc,
-					E('div', { 'class': 'cbi-section-node' }, [
-						E('div', { 'class': 'cbi-value' }, [
-							E('div', { 'class': 'frpc-btns' }, [
-								E('button', {
-									'type': 'button',
-									'class': 'btn cbi-button cbi-button-action',
-									'disabled': readonly ? '' : null,
-									'click': handleUpload
-								}, _('Upload frpc binary…')),
-								E('a', {
-									'class': 'btn cbi-button',
-									'href': RELEASES_URL,
-									'target': '_blank',
-									'rel': 'noopener noreferrer'
-								}, _('Download from GitHub Releases'))
-							])
+					E('div', { 'class': 'frpc-sec-body' }, [
+						E('div', { 'class': 'frpc-btns' }, [
+							E('button', {
+								'type': 'button',
+								'class': 'btn cbi-button cbi-button-action',
+								'disabled': readonly ? '' : null,
+								'click': handleUpload
+							}, _('Upload frpc binary…')),
+							E('a', {
+								'class': 'btn cbi-button',
+								'href': RELEASES_URL,
+								'target': '_blank',
+								'rel': 'noopener noreferrer'
+							}, _('Download from GitHub Releases'))
 						]),
-						E('div', { 'class': 'cbi-value' }, [
-							E('ul', { 'class': 'frpc-tips' }, [
-								E('li', {}, _('Supports both raw frpc executables and official frp_*_linux_*.tar.gz release packages.')),
-								E('li', {}, _('The uploaded file is verified (ELF format, architecture compatibility, and frpc identity) before replacing the current binary.')),
-								E('li', {}, _('All running instances will be restarted automatically after the update completes.'))
-							])
+						E('ul', { 'class': 'frpc-tips' }, [
+							E('li', {}, _('Supports both raw frpc executables and official frp_*_linux_*.tar.gz release packages.')),
+							E('li', {}, _('The uploaded file is verified (ELF format, architecture compatibility, and frpc identity) before replacing the current binary.')),
+							E('li', {}, _('All running instances will be restarted automatically after the update completes.'))
 						])
 					])
 				])

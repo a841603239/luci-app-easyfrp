@@ -90,12 +90,12 @@ Instance names may only contain letters, digits and underscores. Each enabled in
 
 - **Configuration tab**:
   - Native LuCI secondary tabs (`.cbi-tabmenu`) for switching instances (showing live status dots and `*` unsaved markers) with an inline `+ Add instance` tab (optionally pre-filled with an example `frpc.toml`).
-  - Theme-native `.cbi-section` layout: standard `.cbi-value` rows for running status, Enable checkbox, and quick actions (`Restart`, `Log`, `Rename`, `Delete`), a full-width TOML editor (with Tab indentation and `Ctrl/Cmd + S` shortcut), and bottom `.cbi-page-actions` (`Reset` and `Save & Apply`).
+  - Theme-native `.cbi-section` layout: running status, Enable checkbox, quick actions (`Restart FRPC`, `Rename instance`, `Delete instance`), a full-width TOML editor (with Tab indentation, `Ctrl/Cmd + S` shortcut, bottom-left config path/line count, and `Check TOML format`), and bottom `.cbi-page-actions` (`Reset` and `Save & Apply`).
   - Saving validates the config via `frpc verify` first (when `frpc` is installed), atomically replaces `frpc.toml`, commits UCI, and reloads the service so only changed instances restart; validation errors are shown inline without overwriting the working config.
   - Adding, renaming, and deleting instances take effect immediately via modal dialogs; renaming is refused while the instance has unsaved edits.
   - Deleting an instance removes its config directory by default (can be unchecked to keep `frpc.toml` on disk for future reuse).
 - **Log tab**:
-  - Shares the same native `.cbi-tabmenu` instance switcher and `.cbi-section` container, with level filter, keyword search highlight, `Follow` and `Wrap lines` checkboxes, quick jump to `Configuration`, copy, download, and **Clear log** (up to the last 500 lines).
+  - Shares the same native `.cbi-tabmenu` instance switcher and `.cbi-section` container, with **Clear log**, copy, and download actions (showing up to the last 500 lines without erasing the router system log).
 - **Manual update tab**:
   - Displays current `frpc` version, router architecture, path, size, free flash space and SHA-256.
   - Uploads and validates new `frpc` binaries or `.tar.gz` archives before replacing and restarting running instances.

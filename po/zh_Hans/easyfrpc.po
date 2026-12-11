@@ -16,9 +16,6 @@ msgstr "实例操作"
 msgid "Add instance"
 msgstr "添加实例"
 
-msgid "All levels"
-msgstr "全部级别"
-
 msgid "All running frpc instances will be restarted to use the new binary."
 msgstr "所有正在运行的 frpc 实例都会重启以使用新版本程序。"
 
@@ -43,8 +40,14 @@ msgstr "程序路径"
 msgid "Cancel"
 msgstr "取消"
 
+msgid "Check TOML format"
+msgstr "检查toml格式"
+
 msgid "Checking uploaded file…"
 msgstr "正在校验上传的文件…"
+
+msgid "Checking…"
+msgstr "检查中…"
 
 msgid "Clear displayed logs without erasing router system log"
 msgstr "仅清空当前显示的日志视图，不会清除路由器系统日志"
@@ -58,6 +61,9 @@ msgstr "配置"
 msgid "Configuration check failed"
 msgstr "配置校验未通过"
 
+msgid "Configuration content is empty."
+msgstr "配置文件内容为空。"
+
 msgid "Configuration is empty. Fill in frpc.toml before enabling this instance."
 msgstr "配置文件为空，请填写 frpc.toml 后再启用此实例。"
 
@@ -69,9 +75,6 @@ msgstr "已复制"
 
 msgid "Copy"
 msgstr "复制"
-
-msgid "Copy path"
-msgstr "复制路径"
 
 msgid "Create an instance to configure an independent frpc process and its frpc.toml file."
 msgstr "创建一个实例，即可配置独立的 frpc 进程及其 frpc.toml 文件。"
@@ -106,9 +109,6 @@ msgstr "启用"
 msgid "Enable and save this instance before restarting"
 msgstr "请先启用并保存此实例后再重启"
 
-msgid "Errors only"
-msgstr "仅错误"
-
 msgid "Extracted from .tar.gz archive"
 msgstr "从 .tar.gz 压缩包提取"
 
@@ -118,11 +118,11 @@ msgstr "UCI 段改名失败"
 msgid "File size"
 msgstr "文件大小"
 
+msgid "File source"
+msgstr "文件来源"
+
 msgid "Fill with example frpc.toml configuration"
 msgstr "填入示例 frpc.toml 配置"
-
-msgid "Follow"
-msgstr "跟随最新"
 
 msgid "Go to Manual update"
 msgstr "前往手动更新"
@@ -181,9 +181,6 @@ msgstr "还没有实例"
 msgid "No logs yet"
 msgstr "暂无日志"
 
-msgid "No matching log lines"
-msgstr "没有匹配的日志"
-
 msgid "Not enough free space on flash to install the new binary."
 msgstr "闪存可用空间不足，无法安装新的 frpc 程序。"
 
@@ -214,8 +211,8 @@ msgstr "改名立即生效，配置目录随之改名。"
 msgid "Reset"
 msgstr "重置"
 
-msgid "Restart"
-msgstr "重启"
+msgid "Restart FRPC"
+msgstr "重启FRPC"
 
 msgid "Restarting…"
 msgstr "重启中…"
@@ -232,23 +229,14 @@ msgstr "已保存"
 msgid "Saving…"
 msgstr "保存中…"
 
-msgid "Search"
-msgstr "搜索"
-
-msgid "Show full history"
-msgstr "恢复历史日志"
-
-msgid "Showing %d of %d lines"
-msgstr "显示 %d / 共 %d 行"
-
-msgid "Source"
-msgstr "来源"
-
 msgid "Status"
 msgstr "运行状态"
 
 msgid "Supports both raw frpc executables and official frp_*_linux_*.tar.gz release packages."
 msgstr "支持直接上传 frpc 可执行文件，或直接上传官方 frp_*_linux_*.tar.gz 发布压缩包。"
+
+msgid "TOML format is valid"
+msgstr "TOML 格式有效"
 
 msgid "The uploaded file is verified (ELF format, architecture compatibility, and frpc identity) before replacing the current binary."
 msgstr "替换前会自动校验上传文件的 ELF 格式、路由器架构兼容性以及是否为 frpc 程序。"
@@ -291,12 +279,6 @@ msgstr "版本"
 
 msgid "View live logs of each frpc instance."
 msgstr "实时查看各个 frpc 实例的运行日志。"
-
-msgid "Warnings and above"
-msgstr "警告及以上"
-
-msgid "Wrap lines"
-msgstr "自动换行"
 
 msgid "frpc binary is not installed yet. Upload an frpc binary or official .tar.gz release archive to run instances."
 msgstr "尚未安装 frpc 程序，请先上传 frpc 二进制文件或官方 .tar.gz 发布压缩包后才能启动实例。"
